@@ -13,15 +13,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: 167.99.190.221
-          username: jiaqiguo
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
-          debug: true
-          script: |
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 167.99.190.221 >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: |
+          ssh -i ~/.ssh/deploy_key jiaqiguo@167.99.190.221 '
             cd /var/www/wesponsive.com
             sudo git fetch origin master
             sudo git reset --hard origin/master
@@ -29,4 +30,5 @@ jobs:
             sudo find /var/www/wesponsive.com -type d -exec chmod 755 {} \;
             sudo find /var/www/wesponsive.com -type f -exec chmod 644 {} \;
             sudo chmod 600 /var/www/wesponsive.com/wp-config.php
-            echo "Deployed successfully at $(date)"
+            echo "Deployed successfully!"
+          '
