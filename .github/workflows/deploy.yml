@@ -19,6 +19,8 @@ jobs:
           host: 167.99.190.221
           username: jiaqiguo
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script_stop: true
           script: |
             cd /var/www/wesponsive.com
             sudo git fetch origin master
@@ -27,5 +29,4 @@ jobs:
             sudo find /var/www/wesponsive.com -type d -exec chmod 755 {} \;
             sudo find /var/www/wesponsive.com -type f -exec chmod 644 {} \;
             sudo chmod 600 /var/www/wesponsive.com/wp-config.php
-            echo "Deployed successfully!"
-# Deployment test Mon 26 Jan 2026 02:13:54 EST
+            echo "Deployed successfully at $(date)"

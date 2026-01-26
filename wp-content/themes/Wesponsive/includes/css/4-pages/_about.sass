@@ -8,8 +8,16 @@
   background: linear-gradient(135deg, $background 0%, $white 100%)
   text-align: center
 
+  +mobile
+    padding-top: $space-10
+    padding-bottom: $space-10
+
   .section-header
     max-width: 800px
+
+    +mobile
+      padding-left: $space-4
+      padding-right: $space-4
 
 // Story Section
 .story-section
@@ -26,18 +34,33 @@
     grid-template-columns: 1fr
     gap: $space-8
 
+  +mobile
+    gap: $space-6
+
 .story-content-centered
   max-width: 800px
   margin: 0 auto
   text-align: center
 
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
+
   h2
     margin-bottom: $space-6
+
+    +mobile
+      font-size: $text-2xl
+      margin-bottom: $space-4
 
   p
     color: $text-light
     margin-bottom: $space-4
     line-height: $leading-relaxed
+
+    +mobile
+      font-size: $text-base
+      margin-bottom: $space-3
 
     &:last-child
       margin-bottom: 0
@@ -87,9 +110,11 @@
 
   +tablet
     grid-template-columns: repeat(2, 1fr)
+    gap: $space-6
 
   +mobile
     grid-template-columns: 1fr
+    gap: $space-4
 
 .value-card
   +card
@@ -97,8 +122,11 @@
   text-align: center
   cursor: default
 
-  +mobile
+  +tablet
     padding: $space-6
+
+  +mobile
+    padding: $space-5
 
   .value-icon
     +flex-center
@@ -109,20 +137,36 @@
     border-radius: $radius-lg
     color: $primary
 
+    +mobile
+      width: 56px
+      height: 56px
+      margin-bottom: $space-4
+
     svg
       width: 36px
       height: 36px
+
+      +mobile
+        width: 28px
+        height: 28px
 
   .value-title
     font-size: $text-xl
     font-weight: $font-semibold
     margin-bottom: $space-3
 
+    +mobile
+      font-size: $text-lg
+      margin-bottom: $space-2
+
   .value-description
     font-size: $text-base
     color: $text-light
     line-height: $leading-relaxed
     margin: 0
+
+    +mobile
+      font-size: $text-sm
 
 // Team Section
 .team-section

@@ -12,10 +12,13 @@
   position: relative
   overflow: hidden
 
+  +tablet
+    min-height: calc(100vh - 70px)
+
   +mobile
     min-height: auto
-    padding-top: $space-16
-    padding-bottom: $space-16
+    padding-top: $space-12
+    padding-bottom: $space-12
 
   // Background decoration
   &::before
@@ -29,11 +32,18 @@
     border-radius: 50%
     pointer-events: none
 
+    +mobile
+      display: none
+
 .hero-content
   +container
   position: relative
   z-index: 1
   max-width: 900px
+
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
 
 .hero-label
   display: inline-block
@@ -47,6 +57,11 @@
   background-color: rgba($primary, 0.1)
   border-radius: $radius-full
 
+  +mobile
+    font-size: $text-xs
+    margin-bottom: $space-3
+    padding: $space-1 $space-3
+
 .hero-title
   font-size: $text-6xl
   font-weight: $font-bold
@@ -58,7 +73,12 @@
     font-size: $text-5xl
 
   +mobile
-    font-size: $text-4xl
+    font-size: $text-3xl
+    margin-bottom: $space-4
+    line-height: 1.2
+
+  +small_mobile
+    font-size: $text-2xl
 
   .highlight
     color: $primary
@@ -70,13 +90,26 @@
   margin: 0 auto $space-8
   line-height: $leading-relaxed
 
-  +mobile
+  +tablet
     font-size: $text-lg
+
+  +mobile
+    font-size: $text-base
+    margin-bottom: $space-6
 
 .hero-buttons
   +flex-center
   gap: $space-4
   flex-wrap: wrap
+
+  +mobile
+    flex-direction: column
+    gap: $space-3
+    width: 100%
+
+    .btn
+      width: 100%
+      max-width: 280px
 
 .hero-stats
   display: flex
@@ -86,9 +119,15 @@
   padding-top: $space-8
   border-top: 1px solid $border
 
+  +tablet
+    gap: $space-8
+
   +mobile
-    gap: $space-6
-    flex-wrap: wrap
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: $space-4
+    margin-top: $space-8
+    padding-top: $space-6
 
   .stat
     text-align: center
@@ -99,13 +138,19 @@
       font-weight: $font-bold
       color: $primary
 
-      +mobile
+      +tablet
         font-size: $text-2xl
+
+      +mobile
+        font-size: $text-xl
 
     .stat-label
       font-size: $text-sm
       color: $text-light
       margin-top: $space-1
+
+      +mobile
+        font-size: $text-xs
 
 // Services Section
 .services-section
@@ -117,9 +162,11 @@
 
   +tablet
     grid-template-columns: repeat(2, 1fr)
+    gap: $space-6
 
   +mobile
     grid-template-columns: 1fr
+    gap: $space-4
 
 // Why Choose Us Section
 .why-section
@@ -131,6 +178,10 @@
 
   +tablet
     grid-template-columns: 1fr
+    gap: $space-6
+
+  +mobile
+    gap: $space-4
 
 // Stats Section
 .stats-section
@@ -143,13 +194,21 @@
 
   +tablet
     grid-template-columns: repeat(2, 1fr)
+    gap: $space-6
 
   +mobile
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, 1fr)
+    gap: $space-4
 
   .stat-card
+    +mobile
+      padding: $space-4
+
     .stat-number
       color: $white
+
+      +mobile
+        font-size: $text-3xl
 
     .stat-label
       color: rgba($white, 0.8)
@@ -167,24 +226,28 @@
   flex-wrap: wrap
   gap: $space-12
 
-  +mobile
+  +tablet
     gap: $space-8
+
+  +mobile
+    gap: $space-6
 
   .client-logo
     opacity: 0.5
-    transition: opacity $transition
+    transition: opacity 0.2s ease
     filter: grayscale(100%)
 
-    &:hover
-      opacity: 1
-      filter: grayscale(0%)
+    @media (hover: hover) and (pointer: fine)
+      &:hover
+        opacity: 1
+        filter: grayscale(0%)
 
     img
       height: 40px
       width: auto
 
       +mobile
-        height: 32px
+        height: 28px
 
 // CTA Section (uses .section-cta from _sections.sass)
 .home-cta
