@@ -105,14 +105,26 @@
   margin: 0 auto
   text-align: center
 
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
+
   h3
     font-size: $text-2xl
     margin-bottom: $space-4
+
+    +mobile
+      font-size: $text-xl
+      margin-bottom: $space-3
 
   > p
     color: $text-light
     margin-bottom: $space-10
     line-height: $leading-relaxed
+
+    +mobile
+      font-size: $text-base
+      margin-bottom: $space-6
 
   .contact-details
     display: flex
@@ -121,11 +133,18 @@
     gap: $space-6
     margin-bottom: $space-10
 
+    +mobile
+      gap: $space-4
+      margin-bottom: $space-6
+
   .contact-detail-item
     display: flex
     align-items: center
     gap: $space-4
     margin-bottom: 0
+
+    +mobile
+      gap: $space-3
 
   .contact-social
     text-align: center
@@ -153,6 +172,10 @@
   gap: $space-4
   margin-bottom: $space-6
 
+  +mobile
+    gap: $space-3
+    margin-bottom: $space-4
+
   &:last-child
     margin-bottom: 0
 
@@ -165,9 +188,17 @@
     color: $primary
     flex-shrink: 0
 
+    +mobile
+      width: 44px
+      height: 44px
+
     svg
       width: 24px
       height: 24px
+
+      +mobile
+        width: 20px
+        height: 20px
 
   .detail-content
     .detail-label
@@ -175,15 +206,22 @@
       color: $text-light
       margin-bottom: $space-1
 
+      +mobile
+        font-size: $text-xs
+
     .detail-value
       font-size: $text-base
       font-weight: $font-medium
       color: $text
 
+      +mobile
+        font-size: $text-sm
+
       a
         color: $text
+        -webkit-tap-highlight-color: transparent
 
-        &:hover
+        &:active
           color: $primary
 
 // Social Links on Contact Page

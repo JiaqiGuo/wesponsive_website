@@ -19,8 +19,11 @@
   max-width: 700px
   margin: 0 auto $space-12
 
+  +tablet
+    margin-bottom: $space-10
+
   +mobile
-    margin-bottom: $space-8
+    margin-bottom: $space-6
 
   .section-label
     display: inline-block
@@ -31,12 +34,20 @@
     letter-spacing: $tracking-wide
     margin-bottom: $space-3
 
+    +mobile
+      font-size: $text-xs
+      margin-bottom: $space-2
+
   .section-title
     font-size: $text-4xl
     margin-bottom: $space-4
 
-    +mobile
+    +tablet
       font-size: $text-3xl
+
+    +mobile
+      font-size: $text-2xl
+      margin-bottom: $space-3
 
   .section-description
     font-size: $text-lg
@@ -44,21 +55,30 @@
     line-height: $leading-relaxed
     margin: 0
 
+    +mobile
+      font-size: $text-base
+
 // Grid Layouts
 .grid-2
   +grid(2, $space-8)
 
+  +tablet
+    gap: $space-6
+
   +mobile
     grid-template-columns: 1fr
+    gap: $space-4
 
 .grid-3
   +grid(3, $space-8)
 
   +tablet
     grid-template-columns: repeat(2, 1fr)
+    gap: $space-6
 
   +mobile
     grid-template-columns: 1fr
+    gap: $space-4
 
 .grid-4
   +grid(4, $space-6)
@@ -67,7 +87,8 @@
     grid-template-columns: repeat(2, 1fr)
 
   +mobile
-    grid-template-columns: 1fr
+    grid-template-columns: repeat(2, 1fr)
+    gap: $space-4
 
 // Background Variants
 .section-white
@@ -99,9 +120,17 @@
   color: $white
   text-align: center
 
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
+
   h2
     color: $white
     margin-bottom: $space-4
+
+    +mobile
+      font-size: $text-2xl
+      margin-bottom: $space-3
 
   p
     color: rgba($white, 0.9)
@@ -109,10 +138,22 @@
     max-width: 600px
     margin: 0 auto $space-8
 
+    +mobile
+      font-size: $text-base
+      margin-bottom: $space-6
+
   .cta-buttons
     +flex-center
     gap: $space-4
     flex-wrap: wrap
+
+    +mobile
+      flex-direction: column
+      gap: $space-3
+
+      .btn
+        width: 100%
+        max-width: 280px
 
 // Divider
 .divider

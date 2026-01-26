@@ -8,19 +8,28 @@ footer
   padding-top: $space-16
   padding-bottom: $space-8
 
-  +mobile
+  +tablet
     padding-top: $space-12
+
+  +mobile
+    padding-top: $space-10
+    padding-bottom: $space-6
 
   a
     color: rgba($white, 0.8)
-    transition: color $transition
+    transition: color 0.2s ease
+    -webkit-tap-highlight-color: transparent
 
-    &:hover
+    &:active
       color: $white
 
 // Footer Container
 .footer-wrapper
   +container
+
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
 
 // Footer Main Content
 .footer-main
@@ -34,17 +43,26 @@ footer
 
   +mobile
     grid-template-columns: 1fr
-    gap: $space-8
+    gap: $space-6
 
 // Footer Brand
 .footer-brand
+  +mobile
+    text-align: center
+
   .footer-logo
     margin-bottom: $space-6
+
+    +mobile
+      margin-bottom: $space-4
 
     img
       height: 40px
       width: auto
       filter: brightness(0) invert(1)
+
+      +mobile
+        height: 32px
 
   .footer-description
     font-size: $text-base
@@ -53,20 +71,28 @@ footer
     margin-bottom: $space-6
     max-width: 300px
 
+    +mobile
+      font-size: $text-sm
+      max-width: 100%
+      margin-bottom: $space-4
+
   .footer-social
     display: flex
     gap: $space-3
 
+    +mobile
+      justify-content: center
+
     a
       +flex-center
-      width: 40px
-      height: 40px
+      width: 44px
+      height: 44px
       background-color: rgba($white, 0.1)
       border-radius: $radius
       color: $white
-      transition: all $transition
+      transition: background-color 0.2s ease
 
-      &:hover
+      &:active
         background-color: $primary
         color: $white
 
@@ -76,6 +102,9 @@ footer
 
 // Footer Column
 .footer-column
+  +mobile
+    text-align: center
+
   h4
     font-size: $text-base
     font-weight: $font-semibold
@@ -83,6 +112,10 @@ footer
     margin-bottom: $space-6
     text-transform: uppercase
     letter-spacing: $tracking-wide
+
+    +mobile
+      font-size: $text-sm
+      margin-bottom: $space-4
 
   ul
     list-style: none
@@ -92,16 +125,32 @@ footer
   li
     margin-bottom: $space-3
 
+    +mobile
+      margin-bottom: $space-2
+
   a
     font-size: $text-base
+    display: inline-block
+    padding: $space-1 0
+
+    +mobile
+      font-size: $text-sm
+      padding: $space-2 0
 
 // Footer Contact Info
 .footer-contact
+  +mobile
+    text-align: center
+
   .contact-item
     display: flex
     align-items: flex-start
     gap: $space-3
     margin-bottom: $space-4
+
+    +mobile
+      justify-content: center
+      margin-bottom: $space-3
 
     svg
       width: 20px
@@ -114,6 +163,9 @@ footer
       font-size: $text-base
       color: rgba($white, 0.8)
 
+      +mobile
+        font-size: $text-sm
+
 // Footer Bottom
 .footer-bottom
   margin-top: $space-12
@@ -123,13 +175,22 @@ footer
   flex-wrap: wrap
   gap: $space-4
 
+  +tablet
+    margin-top: $space-10
+
   +mobile
     flex-direction: column
     text-align: center
+    margin-top: $space-8
+    padding-top: $space-5
+    gap: $space-3
 
 .footer-copyright
   font-size: $text-sm
   color: rgba($white, 0.6)
+
+  +mobile
+    font-size: $text-xs
 
 .footer-links
   display: flex
@@ -141,6 +202,11 @@ footer
   a
     font-size: $text-sm
     color: rgba($white, 0.6)
+    padding: $space-1 0
 
-    &:hover
+    +mobile
+      font-size: $text-xs
+      padding: $space-2 0
+
+    &:active
       color: $white
