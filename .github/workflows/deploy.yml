@@ -22,10 +22,21 @@ jobs:
           port: 22
           script: |
             cd /var/www/wesponsive.com
+
+            # Backup wp-config.php
+            sudo cp wp-config.php /tmp/wp-config-backup.php 2>/dev/null || true
+
+            # Pull latest changes
             sudo git fetch origin master
             sudo git reset --hard origin/master
+
+            # Restore wp-config.php
+            sudo cp /tmp/wp-config-backup.php wp-config.php 2>/dev/null || true
+
+            # Set permissions
             sudo chown -R www-data:www-data /var/www/wesponsive.com
             sudo find /var/www/wesponsive.com -type d -exec chmod 755 {} \;
             sudo find /var/www/wesponsive.com -type f -exec chmod 644 {} \;
             sudo chmod 600 /var/www/wesponsive.com/wp-config.php
+
             echo "Deployed successfully at $(date)"
