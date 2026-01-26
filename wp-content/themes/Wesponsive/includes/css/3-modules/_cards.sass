@@ -1,0 +1,160 @@
+// ===========================================
+// WESPONSIVE DESIGN SYSTEM - CARDS
+// ===========================================
+
+// Base Card
+.card
+  +card
+  padding: $space-8
+  cursor: pointer
+
+  +mobile
+    padding: $space-6
+
+// Card with Hover Effect
+.card-hover
+  @extend .card
+  +card-hover
+
+// Service Card
+.service-card
+  +card
+  padding: $space-8
+  text-align: center
+  cursor: pointer
+  +transition
+
+  +mobile
+    padding: $space-6
+
+  &:hover
+    transform: translateY(-8px)
+    box-shadow: $shadow-lg
+    border-color: $primary
+
+  .service-icon
+    +flex-center
+    width: 80px
+    height: 80px
+    margin: 0 auto $space-6
+    background-color: rgba($primary, 0.1)
+    border-radius: $radius-lg
+    color: $primary
+    transition: all $transition
+
+    svg
+      width: 40px
+      height: 40px
+
+  &:hover .service-icon
+    background-color: $primary
+    color: $white
+
+  .service-title
+    font-size: $text-xl
+    font-weight: $font-semibold
+    margin-bottom: $space-3
+    color: $text
+
+  .service-description
+    font-size: $text-base
+    color: $text-light
+    line-height: $leading-relaxed
+
+// Feature Card
+.feature-card
+  +flex-column
+  padding: $space-6
+  gap: $space-4
+
+  .feature-icon
+    +flex-center
+    width: 56px
+    height: 56px
+    background-color: rgba($primary, 0.1)
+    border-radius: $radius
+    color: $primary
+    flex-shrink: 0
+
+    svg
+      width: 28px
+      height: 28px
+
+  .feature-content
+    flex: 1
+
+  .feature-title
+    font-size: $text-lg
+    font-weight: $font-semibold
+    margin-bottom: $space-2
+    color: $text
+
+  .feature-description
+    font-size: $text-sm
+    color: $text-light
+    line-height: $leading-relaxed
+    margin: 0
+
+// Stat Card
+.stat-card
+  text-align: center
+  padding: $space-6
+
+  .stat-number
+    font-family: $font-heading
+    font-size: $text-5xl
+    font-weight: $font-bold
+    color: $primary
+    line-height: 1
+    margin-bottom: $space-2
+
+    +mobile
+      font-size: $text-4xl
+
+  .stat-label
+    font-size: $text-base
+    color: $text-light
+    text-transform: uppercase
+    letter-spacing: $tracking-wide
+
+// Testimonial Card
+.testimonial-card
+  +card
+  padding: $space-8
+  position: relative
+
+  .testimonial-quote
+    font-size: $text-lg
+    font-style: italic
+    color: $text
+    line-height: $leading-relaxed
+    margin-bottom: $space-6
+
+    &::before
+      content: '"'
+      font-size: $text-4xl
+      font-family: $font-heading
+      color: $primary
+      opacity: 0.3
+      position: absolute
+      top: $space-4
+      left: $space-6
+
+  .testimonial-author
+    +flex-between
+
+    .author-info
+      .author-name
+        font-weight: $font-semibold
+        color: $text
+        margin-bottom: $space-1
+
+      .author-title
+        font-size: $text-sm
+        color: $text-light
+
+    .author-avatar
+      width: 48px
+      height: 48px
+      border-radius: $radius-full
+      object-fit: cover

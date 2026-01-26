@@ -1,0 +1,86 @@
+// ===========================================
+// WESPONSIVE - 404 PAGE STYLES
+// ===========================================
+
+.error-404-section
+  +section-padding
+  min-height: calc(100vh - 280px)
+  +flex-center
+  background: linear-gradient(135deg, $background 0%, $white 100%)
+  text-align: center
+
+.error-404-content
+  max-width: 600px
+  margin: 0 auto
+
+.error-code
+  display: block
+  font-family: $font-heading
+  font-size: 10rem
+  font-weight: $font-bold
+  line-height: 1
+  color: $primary
+  opacity: 0.15
+  margin-bottom: -$space-8
+
+  +mobile
+    font-size: 6rem
+    margin-bottom: -$space-4
+
+.error-title
+  font-size: $text-4xl
+  margin-bottom: $space-4
+  position: relative
+
+  +mobile
+    font-size: $text-3xl
+
+.error-description
+  font-size: $text-lg
+  color: $text-light
+  line-height: $leading-relaxed
+  margin-bottom: $space-8
+
+  +mobile
+    font-size: $text-base
+
+.error-actions
+  +flex-center
+  gap: $space-4
+  margin-bottom: $space-12
+  flex-wrap: wrap
+
+  .btn
+    svg
+      margin-right: $space-2
+
+.error-links
+  padding-top: $space-8
+  border-top: 1px solid $border
+
+  p
+    font-size: $text-sm
+    color: $text-muted
+    margin-bottom: $space-4
+
+  ul
+    display: flex
+    justify-content: center
+    gap: $space-6
+    list-style: none
+    margin: 0
+    padding: 0
+    flex-wrap: wrap
+
+    +mobile
+      gap: $space-4
+
+  li
+    a
+      font-size: $text-base
+      font-weight: $font-medium
+      color: $primary
+
+      &:hover
+        color: $primary-dark
+        text-decoration: underline

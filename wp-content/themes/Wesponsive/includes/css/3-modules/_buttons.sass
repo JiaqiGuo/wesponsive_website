@@ -1,0 +1,118 @@
+// ===========================================
+// WESPONSIVE DESIGN SYSTEM - BUTTONS
+// ===========================================
+
+// Base Button
+.btn
+  +button-reset
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: $space-2
+  padding: $space-3 $space-6
+  font-family: $font-body
+  font-size: $text-base
+  font-weight: $font-semibold
+  line-height: 1
+  text-decoration: none
+  border-radius: $radius
+  cursor: pointer
+  transition: all $transition
+
+  &:focus-visible
+    outline: 2px solid $primary
+    outline-offset: 2px
+
+  // Disabled state
+  &:disabled,
+  &.disabled
+    opacity: 0.5
+    cursor: not-allowed
+    pointer-events: none
+
+// Primary Button (CTA)
+.btn-primary
+  @extend .btn
+  background-color: $cta
+  color: $white
+  border: 2px solid $cta
+
+  &:hover
+    background-color: $cta-hover
+    border-color: $cta-hover
+    color: $white
+
+  &:active
+    transform: translateY(1px)
+
+// Secondary Button
+.btn-secondary
+  @extend .btn
+  background-color: $primary
+  color: $white
+  border: 2px solid $primary
+
+  &:hover
+    background-color: $primary-dark
+    border-color: $primary-dark
+    color: $white
+
+// Outline Button
+.btn-outline
+  @extend .btn
+  background-color: transparent
+  color: $primary
+  border: 2px solid $primary
+
+  &:hover
+    background-color: $primary
+    color: $white
+
+// Ghost Button
+.btn-ghost
+  @extend .btn
+  background-color: transparent
+  color: $text
+  border: 2px solid transparent
+
+  &:hover
+    background-color: $background-alt
+    color: $text
+
+// White Button (for dark backgrounds)
+.btn-white
+  @extend .btn
+  background-color: $white
+  color: $primary
+  border: 2px solid $white
+
+  &:hover
+    background-color: $background
+    border-color: $background
+
+// Button Sizes
+.btn-sm
+  padding: $space-2 $space-4
+  font-size: $text-sm
+
+.btn-lg
+  padding: $space-4 $space-8
+  font-size: $text-lg
+
+// Icon Button
+.btn-icon
+  +button-reset
+  +flex-center
+  width: 44px
+  height: 44px
+  border-radius: $radius
+  color: $text
+  transition: all $transition
+
+  &:hover
+    background-color: $background-alt
+    color: $primary
+
+  svg
+    width: 24px
+    height: 24px

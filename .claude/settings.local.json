@@ -3,7 +3,11 @@
     "allow": [
       "Bash(npm i)",
       "Bash(npx gulp watchAll)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(git push:*)",
+      "Bash(ssh-add:*)",
+      "Bash(ssh:*)",
+      "Bash(git remote set-url:*)"
     ]
   }
 }

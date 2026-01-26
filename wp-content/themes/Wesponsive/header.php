@@ -60,64 +60,54 @@
 </head>
 
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+
+<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'wesponsive'); ?></a>
+
 <header id="masthead" class="site-header">
     <div class="header-wrapper">
+        <!-- Logo -->
         <div class="site-logo">
             <a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/wesponsive-logo.png" alt="logo">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/wesponsive-logo.png" alt="<?php bloginfo('name'); ?>">
             </a>
         </div>
-        <!-- <nav id="site-navigation" class="main-navigation">
-            <?php
-            wp_nav_menu(array(
-                'menu_id' => 'primary-menu',
-            ));
-            ?>
-        </nav> -->
+
+        <!-- Main Navigation -->
+        <nav id="site-navigation" class="main-nav" aria-label="Primary Navigation">
+            <ul>
+                <li><a href="<?php echo esc_url(home_url('/')); ?>" <?php if(is_front_page()) echo 'class="active"'; ?>>Home</a></li>
+                <li><a href="<?php echo esc_url(home_url('/about')); ?>" <?php if(is_page('about')) echo 'class="active"'; ?>>About</a></li>
+                <li><a href="<?php echo esc_url(home_url('/#services')); ?>">Services</a></li>
+                <li><a href="<?php echo esc_url(home_url('/contact')); ?>" <?php if(is_page('contact')) echo 'class="active"'; ?>>Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Header CTA -->
+        <div class="header-cta">
+            <a href="<?php echo esc_url(home_url('/contact')); ?>" class="btn btn-primary">Get Started</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
     </div>
-
 </header>
-<div id="contact-us-popup">
-    <form id="contact-us-form">
-        <div class="form-row-group">
-            <div class="form-field">
-                <label class="input-label" for="firstName">
-                    First Name <span>*</span>
-                </label>
-                <input class="input" type="text" id="firstName" name="firstName" required>
-            </div>
-            <div class="form-field">
-                <label class="input-label" for="lastName">
-                    Last Name <span>*</span>
-                </label>
-                <input class="input" type="text" id="lastName" name="lastName" required>
-            </div>
-        </div>
-        <div class="form-row-group">
-            <div class="form-field">
-                <label class="input-label" for="phone">
-                    Phone Number
-                </label>
-                <input class="input" type="tel" id="phone" name="phone">
-            </div>
-            <div class="form-field">
-                <label class="input-label" for="email">
-                    Email Address <span>*</span>
-                </label>
-                <input class="input" type="email" id="email" name="email" required>
-            </div>
-        </div>
-        <div class="form-row">
-            <div class="form-field">
-                <label for="message">Message</label>
-                <textarea name="message" id="message"></textarea>
-            </div>
-        </div>
-        <div class="row-submit">
-            <div class="form-submit">
-                Send
-            </div>
-        </div>
 
-    </form>
-</div>
+<!-- Mobile Navigation -->
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <ul>
+        <li><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
+        <li><a href="<?php echo esc_url(home_url('/about')); ?>">About</a></li>
+        <li><a href="<?php echo esc_url(home_url('/#services')); ?>">Services</a></li>
+        <li><a href="<?php echo esc_url(home_url('/contact')); ?>">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-cta">
+        <a href="<?php echo esc_url(home_url('/contact')); ?>" class="btn btn-primary">Get Started</a>
+    </div>
+</nav>
+
+<main id="primary" class="site-main">
