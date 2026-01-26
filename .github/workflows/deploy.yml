@@ -1,0 +1,30 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 167.99.190.221
+          username: jiaqiguo
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /var/www/wesponsive.com
+            sudo git fetch origin master
+            sudo git reset --hard origin/master
+            sudo chown -R www-data:www-data /var/www/wesponsive.com
+            sudo find /var/www/wesponsive.com -type d -exec chmod 755 {} \;
+            sudo find /var/www/wesponsive.com -type f -exec chmod 644 {} \;
+            sudo chmod 600 /var/www/wesponsive.com/wp-config.php
+            echo "Deployed successfully!"
