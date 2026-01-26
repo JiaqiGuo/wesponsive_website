@@ -2,7 +2,7 @@
 // WESPONSIVE - GENERAL JAVASCRIPT
 // ===========================================
 $(function() {
-  var $animateElements, $body, $contactForm, $header, $mobileNav, $mobileToggle, handleScroll, observer, observerOptions, scrollThreshold;
+  var $animateElements, $body, $contactForm, $header, $mobileClose, $mobileNav, $mobileOverlay, $mobileToggle, closeMobileNav, handleScroll, observer, observerOptions, openMobileNav, scrollThreshold;
   // Fade out preloader
   $('.se-pre-con').fadeOut('slow');
   // Initialize image liquid fill
@@ -46,27 +46,53 @@ $(function() {
   // ===========================================
   $mobileToggle = $('.mobile-menu-toggle');
   $mobileNav = $('.mobile-nav');
+  $mobileOverlay = $('.mobile-nav-overlay');
+  $mobileClose = $('.mobile-nav-close');
   $body = $('body');
+  openMobileNav = function() {
+    $mobileNav.addClass('active');
+    $mobileOverlay.addClass('active');
+    $mobileToggle.addClass('active');
+    $body.addClass('mobile-nav-open');
+    return $mobileToggle.attr('aria-expanded', 'true');
+  };
+  closeMobileNav = function() {
+    $mobileNav.removeClass('active');
+    $mobileOverlay.removeClass('active');
+    $mobileToggle.removeClass('active');
+    $body.removeClass('mobile-nav-open');
+    return $mobileToggle.attr('aria-expanded', 'false');
+  };
+  // Toggle on hamburger click
   $mobileToggle.on('click', function() {
-    var isExpanded;
-    $mobileNav.toggleClass('active');
-    $body.toggleClass('mobile-nav-open');
-    // Update aria-expanded
-    isExpanded = $mobileNav.hasClass('active');
-    return $(this).attr('aria-expanded', isExpanded);
+    if ($mobileNav.hasClass('active')) {
+      return closeMobileNav();
+    } else {
+      return openMobileNav();
+    }
+  });
+  // Close on close button click
+  $mobileClose.on('click', function() {
+    return closeMobileNav();
+  });
+  // Close on overlay click
+  $mobileOverlay.on('click', function() {
+    return closeMobileNav();
   });
   // Close mobile nav when clicking a link
   $mobileNav.find('a').on('click', function() {
-    $mobileNav.removeClass('active');
-    $body.removeClass('mobile-nav-open');
-    return $mobileToggle.attr('aria-expanded', 'false');
+    return closeMobileNav();
   });
   // Close mobile nav on window resize (if desktop)
   $(window).on('resize', function() {
     if ($(window).width() > 768) {
-      $mobileNav.removeClass('active');
-      $body.removeClass('mobile-nav-open');
-      return $mobileToggle.attr('aria-expanded', 'false');
+      return closeMobileNav();
+    }
+  });
+  // Close on escape key
+  $(document).on('keydown', function(e) {
+    if (e.key === 'Escape' && $mobileNav.hasClass('active')) {
+      return closeMobileNav();
     }
   });
   // ===========================================

@@ -21,16 +21,24 @@
   +card
   padding: $space-8
   text-align: center
-  cursor: pointer
-  +transition
+  cursor: default
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease
+  will-change: transform
 
   +mobile
     padding: $space-6
 
-  &:hover
-    transform: translateY(-8px)
-    box-shadow: $shadow-lg
-    border-color: $primary
+  // Only apply hover effects on non-touch devices
+  @media (hover: hover) and (pointer: fine)
+    cursor: pointer
+    &:hover
+      transform: translateY(-4px)
+      box-shadow: $shadow-lg
+      border-color: rgba($primary, 0.3)
+
+    &:hover .service-icon
+      background-color: $primary
+      color: $white
 
   .service-icon
     +flex-center
@@ -40,15 +48,19 @@
     background-color: rgba($primary, 0.1)
     border-radius: $radius-lg
     color: $primary
-    transition: all $transition
+    transition: background-color 0.3s ease, color 0.3s ease
+
+    +mobile
+      width: 64px
+      height: 64px
 
     svg
       width: 40px
       height: 40px
 
-  &:hover .service-icon
-    background-color: $primary
-    color: $white
+      +mobile
+        width: 32px
+        height: 32px
 
   .service-title
     font-size: $text-xl

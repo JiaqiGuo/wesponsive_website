@@ -25,22 +25,17 @@ get_header();
     <!-- Story Section -->
     <section class="story-section">
         <div class="container">
-            <div class="story-content">
-                <div class="story-text">
-                    <h2>Our Story</h2>
-                    <p>
-                        Founded in Toronto, Wesponsive started with a simple mission: to make professional web development accessible to businesses of all sizes. We believe that every business deserves a strong digital presence.
-                    </p>
-                    <p>
-                        Over the years, we've grown from a small team to a full-service digital agency, but our core values remain the same. We're committed to delivering quality, innovation, and exceptional customer service in everything we do.
-                    </p>
-                    <p>
-                        Today, we continue to push boundaries and embrace new technologies to help our clients stay ahead in the ever-evolving digital landscape.
-                    </p>
-                </div>
-                <div class="story-image">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/about-team.jpg" alt="Wesponsive Team" onerror="this.style.display='none'">
-                </div>
+            <div class="story-content-centered">
+                <h2>Our Story</h2>
+                <p>
+                    Founded in Toronto, Wesponsive started with a simple mission: to make professional web development accessible to businesses of all sizes. We believe that every business deserves a strong digital presence.
+                </p>
+                <p>
+                    Over the years, we've grown from a small team to a full-service digital agency, but our core values remain the same. We're committed to delivering quality, innovation, and exceptional customer service in everything we do.
+                </p>
+                <p>
+                    Today, we continue to push boundaries and embrace new technologies to help our clients stay ahead in the ever-evolving digital landscape.
+                </p>
             </div>
         </div>
     </section>

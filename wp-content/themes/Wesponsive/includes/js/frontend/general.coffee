@@ -46,28 +46,52 @@ $ ->
   # ===========================================
   $mobileToggle = $('.mobile-menu-toggle')
   $mobileNav = $('.mobile-nav')
+  $mobileOverlay = $('.mobile-nav-overlay')
+  $mobileClose = $('.mobile-nav-close')
   $body = $('body')
 
-  $mobileToggle.on 'click', ->
-    $mobileNav.toggleClass 'active'
-    $body.toggleClass 'mobile-nav-open'
+  openMobileNav = ->
+    $mobileNav.addClass 'active'
+    $mobileOverlay.addClass 'active'
+    $mobileToggle.addClass 'active'
+    $body.addClass 'mobile-nav-open'
+    $mobileToggle.attr 'aria-expanded', 'true'
 
-    # Update aria-expanded
-    isExpanded = $mobileNav.hasClass 'active'
-    $(this).attr 'aria-expanded', isExpanded
+  closeMobileNav = ->
+    $mobileNav.removeClass 'active'
+    $mobileOverlay.removeClass 'active'
+    $mobileToggle.removeClass 'active'
+    $body.removeClass 'mobile-nav-open'
+    $mobileToggle.attr 'aria-expanded', 'false'
+
+  # Toggle on hamburger click
+  $mobileToggle.on 'click', ->
+    if $mobileNav.hasClass 'active'
+      closeMobileNav()
+    else
+      openMobileNav()
+
+  # Close on close button click
+  $mobileClose.on 'click', ->
+    closeMobileNav()
+
+  # Close on overlay click
+  $mobileOverlay.on 'click', ->
+    closeMobileNav()
 
   # Close mobile nav when clicking a link
   $mobileNav.find('a').on 'click', ->
-    $mobileNav.removeClass 'active'
-    $body.removeClass 'mobile-nav-open'
-    $mobileToggle.attr 'aria-expanded', 'false'
+    closeMobileNav()
 
   # Close mobile nav on window resize (if desktop)
   $(window).on 'resize', ->
     if $(window).width() > 768
-      $mobileNav.removeClass 'active'
-      $body.removeClass 'mobile-nav-open'
-      $mobileToggle.attr 'aria-expanded', 'false'
+      closeMobileNav()
+
+  # Close on escape key
+  $(document).on 'keydown', (e) ->
+    if e.key == 'Escape' and $mobileNav.hasClass 'active'
+      closeMobileNav()
 
   # ===========================================
   # Animate Elements on Scroll

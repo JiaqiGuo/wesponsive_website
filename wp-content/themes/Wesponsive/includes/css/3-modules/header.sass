@@ -10,7 +10,7 @@ header
   width: 100%
   background-color: $white
   box-shadow: $shadow
-  transition: all $transition
+  transition: box-shadow 0.2s ease
 
   // Scrolled state (add via JS)
   &.scrolled
@@ -21,8 +21,11 @@ header
     +flex-between
     height: 80px
 
-    +mobile
+    +tablet
       height: 70px
+
+    +mobile
+      height: 64px
 
   // Logo
   .site-logo
@@ -31,10 +34,14 @@ header
 
     a
       display: block
+      -webkit-tap-highlight-color: transparent
 
     img
       height: 40px
       width: auto
+
+      +tablet
+        height: 36px
 
       +mobile
         height: 32px
@@ -51,6 +58,9 @@ header
       margin: 0
       padding: 0
 
+      +tablet
+        gap: $space-6
+
     li
       margin: 0
 
@@ -61,7 +71,7 @@ header
       text-decoration: none
       padding: $space-2 0
       position: relative
-      transition: color $transition
+      transition: color 0.2s ease
 
       &::after
         content: ''
@@ -71,7 +81,7 @@ header
         width: 0
         height: 2px
         background-color: $primary
-        transition: width $transition
+        transition: width 0.2s ease
 
       &:hover
         color: $primary
@@ -100,54 +110,201 @@ header
     width: 44px
     height: 44px
     color: $text
+    position: relative
+    z-index: 102
+
+    &:hover
+      color: $primary
+
+    .hamburger
+      display: flex
+      flex-direction: column
+      justify-content: center
+      align-items: center
+      width: 24px
+      height: 24px
+      position: relative
+
+    .hamburger-line
+      display: block
+      width: 22px
+      height: 2px
+      background-color: currentColor
+      border-radius: 2px
+      position: absolute
+      left: 50%
+      transform: translateX(-50%)
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)
+
+      &:nth-child(1)
+        top: 6px
+
+      &:nth-child(2)
+        top: 11px
+
+      &:nth-child(3)
+        top: 16px
+
+    // Animated hamburger when open
+    &.active
+      .hamburger-line
+        &:nth-child(1)
+          top: 11px
+          transform: translateX(-50%) rotate(45deg)
+
+        &:nth-child(2)
+          opacity: 0
+          transform: translateX(-50%) scale(0)
+
+        &:nth-child(3)
+          top: 11px
+          transform: translateX(-50%) rotate(-45deg)
+
+// Mobile Navigation Overlay
+.mobile-nav-overlay
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  background-color: rgba($text, 0.5)
+  backdrop-filter: blur(4px)
+  -webkit-backdrop-filter: blur(4px)
+  z-index: 100
+  opacity: 0
+  visibility: hidden
+  transition: all 0.3s ease
+
+  &.active
+    opacity: 1
+    visibility: visible
+
+// Mobile Navigation Panel
+.mobile-nav
+  position: fixed
+  top: 0
+  right: 0
+  bottom: 0
+  width: 320px
+  max-width: 85vw
+  background-color: $white
+  z-index: 101
+  padding: 0
+  overflow-y: auto
+  transform: translateX(100%)
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+  box-shadow: -10px 0 40px rgba($text, 0.15)
+  display: flex
+  flex-direction: column
+
+  &.active
+    transform: translateX(0)
+
+  // Header with close button
+  .mobile-nav-header
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: $space-5 $space-6
+    border-bottom: 1px solid $border
+
+  .mobile-nav-title
+    font-family: $font-heading
+    font-size: $text-lg
+    font-weight: $font-semibold
+    color: $text
+
+  .mobile-nav-close
+    +button-reset
+    +flex-center
+    width: 40px
+    height: 40px
+    border-radius: $radius
+    color: $text-light
+    transition: all $transition
 
     svg
       width: 24px
       height: 24px
 
     &:hover
-      color: $primary
+      background-color: $background
+      color: $text
 
-// Mobile Navigation
-.mobile-nav
-  display: none
-  position: fixed
-  top: 70px
-  left: 0
-  right: 0
-  bottom: 0
-  background-color: $white
-  z-index: 99
-  padding: $space-6
-  overflow-y: auto
-
-  &.active
-    display: block
-
+  // Navigation links
   ul
     list-style: none
     margin: 0
-    padding: 0
+    padding: $space-4 0
+    flex: 1
 
   li
-    border-bottom: 1px solid $border
+    margin: 0
 
   a
-    display: block
-    padding: $space-4 0
+    display: flex
+    align-items: center
+    padding: $space-4 $space-6
     font-size: $text-lg
     font-weight: $font-medium
     color: $text
+    text-decoration: none
+    position: relative
+    transition: all $transition
 
-    &:hover
+    &::before
+      content: ''
+      position: absolute
+      left: 0
+      top: 50%
+      transform: translateY(-50%)
+      width: 3px
+      height: 0
+      background-color: $primary
+      border-radius: 0 2px 2px 0
+      transition: height 0.2s ease
+
+    &:hover,
+    &.active
       color: $primary
+      background-color: rgba($primary, 0.04)
 
+      &::before
+        height: 24px
+
+  // CTA Button
   .mobile-nav-cta
-    margin-top: $space-6
-    display: flex
-    flex-direction: column
-    gap: $space-3
+    padding: $space-4 $space-6
+    border-top: 1px solid $border
 
     .btn
       width: 100%
       justify-content: center
+      padding: $space-4 $space-6
+
+  // Contact info
+  .mobile-nav-contact
+    padding: $space-4 $space-6
+    background-color: $background
+    margin-top: auto
+
+  .mobile-nav-contact-item
+    display: flex
+    align-items: center
+    gap: $space-3
+    padding: $space-3 0
+    color: $text-light
+    font-size: $text-sm
+    transition: color $transition
+
+    svg
+      width: 18px
+      height: 18px
+      flex-shrink: 0
+
+    &:hover
+      color: $primary
+
+// Body scroll lock when mobile nav is open
+body.mobile-nav-open
+  overflow: hidden

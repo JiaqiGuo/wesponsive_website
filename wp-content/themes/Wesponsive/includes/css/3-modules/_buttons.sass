@@ -13,11 +13,16 @@
   font-family: $font-body
   font-size: $text-base
   font-weight: $font-semibold
-  line-height: 1
+  line-height: 1.2
   text-decoration: none
   border-radius: $radius
   cursor: pointer
-  transition: all $transition
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease
+  -webkit-tap-highlight-color: transparent
+
+  +mobile
+    padding: $space-3 $space-5
+    min-height: 48px // Touch-friendly size
 
   &:focus-visible
     outline: 2px solid $primary
@@ -43,7 +48,7 @@
     color: $white
 
   &:active
-    transform: translateY(1px)
+    opacity: 0.9
 
 // Secondary Button
 .btn-secondary
@@ -94,20 +99,29 @@
 .btn-sm
   padding: $space-2 $space-4
   font-size: $text-sm
+  min-height: auto
+
+  +mobile
+    min-height: 40px
 
 .btn-lg
   padding: $space-4 $space-8
   font-size: $text-lg
 
+  +mobile
+    padding: $space-4 $space-6
+    font-size: $text-base
+
 // Icon Button
 .btn-icon
   +button-reset
   +flex-center
-  width: 44px
-  height: 44px
+  width: 48px
+  height: 48px
   border-radius: $radius
   color: $text
-  transition: all $transition
+  transition: background-color 0.2s ease, color 0.2s ease
+  -webkit-tap-highlight-color: transparent
 
   &:hover
     background-color: $background-alt
