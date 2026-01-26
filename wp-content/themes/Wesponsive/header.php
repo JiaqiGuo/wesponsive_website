@@ -67,13 +67,13 @@
                 <img src="<?php echo get_template_directory_uri(); ?>/assets/images/wesponsive-logo.png" alt="logo">
             </a>
         </div>
-        <nav id="site-navigation" class="main-navigation">
+        <!-- <nav id="site-navigation" class="main-navigation">
             <?php
             wp_nav_menu(array(
                 'menu_id' => 'primary-menu',
             ));
             ?>
-        </nav>
+        </nav> -->
     </div>
 
 </header>

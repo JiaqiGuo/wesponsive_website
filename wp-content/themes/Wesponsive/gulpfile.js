@@ -4,7 +4,7 @@ var gulp = require("gulp");
 // Live reload/style-injection
 var browserSync = require("browser-sync").create();
 // CSS
-var sass = require("gulp-sass");
+var sass = require("gulp-sass")(require("sass"));
 var autoprefixer = require("gulp-autoprefixer");
 // JavaScript
 var coffee = require("gulp-coffee");
