@@ -29,21 +29,21 @@ get_header();
 				<div class="ws-contact__row">
 					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'phone', 18 ); ?></div>
 					<div>
-						<small><?php esc_html_e( 'Phone', 'wesponsive' ); ?></small>
+						<span class="ws-label"><?php esc_html_e( 'Phone', 'wesponsive' ); ?></span>
 						<a href="tel:4168288060">(416) 828-8060</a>
 					</div>
 				</div>
 				<div class="ws-contact__row">
 					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'mail', 18 ); ?></div>
 					<div>
-						<small><?php esc_html_e( 'Email', 'wesponsive' ); ?></small>
+						<span class="ws-label"><?php esc_html_e( 'Email', 'wesponsive' ); ?></span>
 						<a href="mailto:info@wesponsive.com">info@wesponsive.com</a>
 					</div>
 				</div>
 				<div class="ws-contact__row">
 					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'pin', 18 ); ?></div>
 					<div>
-						<small><?php esc_html_e( 'Location', 'wesponsive' ); ?></small>
+						<span class="ws-label"><?php esc_html_e( 'Location', 'wesponsive' ); ?></span>
 						<span><?php esc_html_e( 'Toronto, ON, Canada', 'wesponsive' ); ?></span>
 					</div>
 				</div>

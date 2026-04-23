@@ -4,8 +4,7 @@
    the marketing UI kit (kit.css) and WordPress baseline.
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts enqueued from functions.php so they don't block CSS parsing. */
 
 :root {
   --background:            0 0% 100%;
@@ -23,16 +22,21 @@
   --fg:        hsl(var(--foreground));
   --fg-muted:  hsl(var(--muted-foreground));
   --brand:     hsl(var(--primary));
-  --brand-hover: hsl(24 90% 50%);
+  --brand-hover: hsl(24 90% 48%);
   --blue:      hsl(var(--secondary));
   --blue-600:  #2563eb;
   --blue-500:  #3b82f6;
   --blue-700:  #1d4ed8;
   --surface:   hsl(var(--card));
   --surface-muted: hsl(var(--muted));
+  --surface-raised: hsl(var(--background) / 0.92);
   --line:      hsl(var(--border));
   --slate-50:  #f8fafc;
   --slate-900: #0f172a;
+
+  /* Tinted surfaces — 8% blue wash for icon chips, feature icons, etc. */
+  --blue-tint: hsl(var(--secondary) / 0.08);
+  --services-bg: hsl(215 25% 95% / 0.5);
 
   --grad-blue: linear-gradient(90deg, #2563eb, #3b82f6);
   --grad-hero-bg: radial-gradient(
@@ -164,6 +168,38 @@ body.admin-bar .ws-nav { top: 32px; }
   body.admin-bar .ws-nav { top: 46px; }
 }
 
+/* ---------- Keyboard focus ring ---------- */
+:focus { outline: none; }
+.ws-btn:focus-visible,
+.ws-nav__brand:focus-visible,
+.ws-nav__links a:focus-visible,
+.ws-nav__toggle:focus-visible,
+.ws-mnav__links a:focus-visible,
+.ws-mnav__close:focus-visible,
+.ws-footer__col a:focus-visible,
+.ws-footer__bar a:focus-visible,
+.ws-footer__logo:focus-visible,
+.ws-footer__contact a:focus-visible,
+.ws-contact__row a:focus-visible,
+.ws-content a:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-ring);
+  border-radius: 6px;
+}
+/* Re-apply the button shadow layer while focused so we don't lose the hero glow. */
+.ws-btn--hero:focus-visible { box-shadow: var(--shadow-ring), var(--shadow-cta); }
+
+/* ---------- Label utility (replaces <small> semantics) ---------- */
+.ws-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 2px;
+}
+
 /* =========================================================
    Signature utilities
    ========================================================= */
@@ -201,8 +237,7 @@ body.admin-bar .ws-nav { top: 32px; }
    ========================================================= */
 .ws-nav {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: saturate(1.1) blur(8px);
+  background: var(--surface-raised);
   border-bottom: 1px solid var(--line);
 }
 .ws-nav__inner {
@@ -221,7 +256,10 @@ body.admin-bar .ws-nav { top: 32px; }
   display: flex; gap: 28px; margin: 0 0 0 20px;
   padding: 0; list-style: none;
 }
-.ws-nav__links a { color: var(--fg); font-weight: 500; font-size: 15px; }
+.ws-nav__links a {
+  color: var(--fg); font-weight: 500; font-size: 15px;
+  padding: 10px 4px; margin: -10px -4px; border-radius: 6px;
+}
 .ws-nav__links a.active,
 .ws-nav__links a:hover { color: var(--blue-600); }
 .ws-nav__cta { margin-left: auto; }
@@ -256,7 +294,11 @@ body.admin-bar .ws-nav { top: 32px; }
   list-style: none; padding: 0; margin: 0;
   display: flex; flex-direction: column; gap: 18px;
 }
-.ws-mnav__links a { color: var(--fg); font-size: 18px; font-weight: 600; }
+.ws-mnav__links a {
+  color: var(--fg); font-size: 18px; font-weight: 600;
+  padding: 12px 4px; border-radius: 6px;
+  min-height: 44px; display: flex; align-items: center;
+}
 .ws-mnav__links a.active { color: var(--blue-600); }
 
 /* =========================================================
@@ -275,9 +317,9 @@ body.admin-bar .ws-nav { top: 32px; }
 }
 .ws-btn:active { transform: translateY(1px); }
 .ws-btn--hero:hover { box-shadow: var(--shadow-cta); transform: translateY(-1px); }
-.ws-btn--sm     { padding: 8px 18px; font-size: 14px; }
-.ws-btn--hero   { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
-.ws-btn--hero:hover { background: var(--brand-hover); color: #fff; }
+.ws-btn--sm     { padding: 12px 20px; font-size: 14px; }
+.ws-btn--hero   { background: var(--brand); color: var(--fg); box-shadow: var(--shadow-sm); }
+.ws-btn--hero:hover { background: var(--brand-hover); color: var(--fg); }
 .ws-btn--outline{
   background: transparent; color: var(--blue-600);
   border: 2px solid var(--blue-600); padding: 10px 26px;
@@ -296,10 +338,10 @@ body.admin-bar .ws-nav { top: 32px; }
   display: flex; flex-direction: column; align-items: center;
 }
 .ws-hero__title {
-  font-size: 72px; font-weight: 800; letter-spacing: -.03em;
+  font-size: 4.5rem; font-weight: 800; letter-spacing: -.03em;
   line-height: 1.05; max-width: 900px; margin: 24px 0 24px;
 }
-.ws-hero__sub { color: var(--fg-muted); font-size: 20px; line-height: 1.55; max-width: 640px; margin: 0 0 40px; }
+.ws-hero__sub { color: var(--fg-muted); font-size: 1.25rem; line-height: 1.55; max-width: 640px; margin: 0 0 40px; }
 .ws-hero__cta { display: flex; gap: 16px; margin-bottom: 72px; flex-wrap: wrap; justify-content: center; }
 .ws-hero__stats {
   display: flex; gap: 0; border-top: 1px solid var(--line);
@@ -311,12 +353,12 @@ body.admin-bar .ws-nav { top: 32px; }
   padding: 0 32px; border-right: 1px solid var(--line); flex: 1;
 }
 .ws-hero__stats > div:last-child { border-right: 0; }
-.ws-hero__stats span { color: var(--blue-600); font-size: 30px; font-weight: 700; }
-.ws-hero__stats small { color: var(--fg-muted); font-size: 13px; }
+.ws-hero__stats .ws-stat-num { color: var(--blue-600); font-size: 30px; font-weight: 700; }
+.ws-hero__stats .ws-stat-lbl { color: var(--fg-muted); font-size: 13px; }
 
 @media (max-width: 720px) {
-  .ws-hero__title { font-size: 44px; }
-  .ws-hero__sub { font-size: 17px; }
+  .ws-hero__title { font-size: 2.75rem; }
+  .ws-hero__sub { font-size: 1.0625rem; }
   .ws-hero__stats { flex-direction: column; gap: 20px; }
   .ws-hero__stats > div { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
 }
@@ -324,7 +366,7 @@ body.admin-bar .ws-nav { top: 32px; }
 /* =========================================================
    Services
    ========================================================= */
-.ws-services { background: rgba(241, 245, 249, 0.5); padding: 96px 24px; }
+.ws-services { background: var(--services-bg); padding: 96px 24px; }
 .ws-services__grid {
   max-width: 1200px; margin: 0 auto;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
@@ -340,7 +382,7 @@ body.admin-bar .ws-nav { top: 32px; }
 .ws-card__chip { transition: transform var(--dur-base) var(--ease-out); }
 .ws-card__chip {
   width: 56px; height: 56px; border-radius: 10px;
-  background: rgba(37,99,235,.08); color: var(--blue-600);
+  background: var(--blue-tint); color: var(--blue-600);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 24px;
 }
@@ -363,7 +405,7 @@ body.admin-bar .ws-nav { top: 32px; }
 .ws-feat { display: flex; gap: 16px; }
 .ws-feat__ico {
   width: 44px; height: 44px; border-radius: 8px;
-  background: rgba(37,99,235,.08); color: var(--blue-600);
+  background: var(--blue-tint); color: var(--blue-600);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .ws-feat h4 { font-size: 17px; font-weight: 700; margin: 4px 0 6px; }
@@ -409,9 +451,9 @@ body.admin-bar .ws-nav { top: 32px; }
 .ws-pagehead { position: relative; padding: 80px 24px 72px; text-align: center; overflow: hidden; }
 .ws-pagehead__bg { position: absolute; inset: 0; background: var(--grad-hero-bg); pointer-events: none; }
 .ws-pagehead__inner { position: relative; max-width: 780px; margin: 0 auto; }
-.ws-pagehead h1 { font-size: 56px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 20px 0; }
-.ws-pagehead p  { color: var(--fg-muted); font-size: 18px; line-height: 1.55; max-width: 620px; margin: 0 auto; }
-@media (max-width: 720px) { .ws-pagehead h1 { font-size: 36px; } }
+.ws-pagehead h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 20px 0; }
+.ws-pagehead p  { color: var(--fg-muted); font-size: 1.125rem; line-height: 1.55; max-width: 620px; margin: 0 auto; }
+@media (max-width: 720px) { .ws-pagehead h1 { font-size: 2.25rem; } }
 
 /* =========================================================
    Story (About)
@@ -435,15 +477,11 @@ body.admin-bar .ws-nav { top: 32px; }
 .ws-contact__row { display: flex; gap: 14px; align-items: center; }
 .ws-contact__ico {
   width: 40px; height: 40px; border-radius: 8px;
-  background: rgba(37,99,235,.08); color: var(--blue-600);
+  background: var(--blue-tint); color: var(--blue-600);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.ws-contact__row small {
-  display: block; font-size: 12px; font-weight: 600; color: var(--fg-muted);
-  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px;
-}
 .ws-contact__row a,
-.ws-contact__row span { color: var(--fg); font-size: 16px; font-weight: 500; }
+.ws-contact__row > div > span:not(.ws-label) { color: var(--fg); font-size: 16px; font-weight: 500; }
 .ws-contact__row a:hover { color: var(--blue-600); }
 
 /* Single-column variant (no form) — center the info block. */
@@ -477,7 +515,10 @@ body.admin-bar .ws-nav { top: 32px; }
 .ws-footer__brand p { color: var(--fg-muted); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0; }
 .ws-footer__col h5 { font-size: 14px; font-weight: 700; margin: 0 0 16px; text-transform: uppercase; letter-spacing: .06em; }
 .ws-footer__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.ws-footer__col a  { color: var(--fg-muted); font-size: 14px; }
+.ws-footer__col a  {
+  color: var(--fg-muted); font-size: 14px;
+  display: inline-block; padding: 6px 0; line-height: 1.4;
+}
 .ws-footer__col a:hover { color: var(--brand); }
 .ws-footer__contact > a,
 .ws-footer__contact > div {
@@ -498,6 +539,9 @@ body.admin-bar .ws-nav { top: 32px; }
 @media (max-width: 960px) {
   .ws-footer__inner { grid-template-columns: 1fr 1fr; }
   .ws-footer__bar   { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 560px) {
+  .ws-footer__inner { grid-template-columns: 1fr; gap: 32px; }
 }
 
 /* =========================================================
@@ -576,7 +620,6 @@ body.admin-bar .ws-nav { top: 32px; }
   transform: translateY(24px);
   transition: opacity 700ms var(--ease-out),
               transform 700ms var(--ease-out);
-  will-change: opacity, transform;
 }
 .ws-reveal.is-in { opacity: 1; transform: none; }
 

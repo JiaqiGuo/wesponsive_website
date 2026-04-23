@@ -31,7 +31,7 @@ endif;
 add_action( 'after_setup_theme', 'wesponsive_setup' );
 
 /**
- * Enqueue the single merged stylesheet.
+ * Enqueue the single merged stylesheet + Inter webfont (non-blocking).
  * Cache-busts via the file's mtime in development.
  */
 function wesponsive_scripts() {
@@ -39,7 +39,15 @@ function wesponsive_scripts() {
 	$css_uri  = get_template_directory_uri() . '/assets/css/wesponsive.css';
 	$ver      = file_exists( $css_path ) ? filemtime( $css_path ) : '2.0.0';
 
-	wp_enqueue_style( 'wesponsive', $css_uri, array(), $ver );
+	// Inter loads as its own stylesheet so it doesn't block parsing of ours.
+	wp_enqueue_style(
+		'wesponsive-inter',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+		array(),
+		null
+	);
+	wp_enqueue_style( 'wesponsive', $css_uri, array( 'wesponsive-inter' ), $ver );
+
 	wp_enqueue_script(
 		'wesponsive-nav',
 		get_template_directory_uri() . '/assets/js/nav.js',
@@ -49,6 +57,18 @@ function wesponsive_scripts() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'wesponsive_scripts' );
+
+/**
+ * Preconnect to Google Fonts so DNS/TLS finishes before we need the font.
+ */
+function wesponsive_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array( 'href' => 'https://fonts.googleapis.com' );
+		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous' );
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'wesponsive_resource_hints', 10, 2 );
 
 /**
  * Small helper — inline SVG from the Lucide-style set used across templates.

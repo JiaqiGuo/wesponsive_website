@@ -95,7 +95,7 @@
 
 	function initCounters() {
 		if (prefersReduced || !('IntersectionObserver' in window)) return;
-		var nums = $$('.ws-stats__num, .ws-hero__stats span');
+		var nums = $$('.ws-stats__num, .ws-hero__stats .ws-stat-num');
 		if (!nums.length) return;
 		// Freeze the original text so we can animate back to it.
 		nums.forEach(function (n) { n.setAttribute('data-value', n.textContent); n.textContent = formatFromTemplate(0, n.getAttribute('data-value')); });

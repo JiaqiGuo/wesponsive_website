@@ -50,9 +50,9 @@ $stats = array(
 			<a href="#services" class="ws-btn ws-btn--outline"><?php esc_html_e( 'Learn More', 'wesponsive' ); ?></a>
 		</div>
 		<div class="ws-hero__stats">
-			<div><span>100+</span><small><?php esc_html_e( 'Projects Completed', 'wesponsive' ); ?></small></div>
-			<div><span>50+</span><small><?php esc_html_e( 'Happy Clients', 'wesponsive' ); ?></small></div>
-			<div><span>99.9%</span><small><?php esc_html_e( 'Uptime', 'wesponsive' ); ?></small></div>
+			<div><span class="ws-stat-num">100+</span><span class="ws-stat-lbl"><?php esc_html_e( 'Projects Completed', 'wesponsive' ); ?></span></div>
+			<div><span class="ws-stat-num">50+</span><span class="ws-stat-lbl"><?php esc_html_e( 'Happy Clients', 'wesponsive' ); ?></span></div>
+			<div><span class="ws-stat-num">99.9%</span><span class="ws-stat-lbl"><?php esc_html_e( 'Uptime', 'wesponsive' ); ?></span></div>
 		</div>
 	</div>
 </section>
@@ -95,7 +95,8 @@ $stats = array(
 	</div>
 </section>
 
-<section class="ws-stats">
+<section class="ws-stats" aria-labelledby="ws-stats-heading">
+	<h2 id="ws-stats-heading" class="screen-reader-text"><?php esc_html_e( 'Our impact by the numbers', 'wesponsive' ); ?></h2>
 	<div class="ws-stats__grid ws-reveal-group">
 		<?php foreach ( $stats as $pair ) : ?>
 			<div>
