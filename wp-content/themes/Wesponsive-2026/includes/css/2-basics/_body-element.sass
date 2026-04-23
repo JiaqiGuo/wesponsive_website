@@ -1,0 +1,101 @@
+// ===========================================
+// WESPONSIVE DESIGN SYSTEM - BASE STYLES
+// ===========================================
+
+*
+  box-sizing: border-box
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+  -webkit-font-smoothing: antialiased
+  -moz-osx-font-smoothing: grayscale
+
+html
+  font-size: 16px
+  scroll-behavior: smooth
+
+  @media (prefers-reduced-motion: reduce)
+    scroll-behavior: auto
+
+body
+  font-family: $font-body
+  font-size: $text-base
+  font-weight: $font-normal
+  line-height: $leading-relaxed
+  color: $text
+  background-color: $background
+  margin: 0
+  padding: 0
+
+// Headings
+h1, h2, h3, h4, h5, h6
+  font-family: $font-heading
+  font-weight: $font-semibold
+  line-height: $leading-tight
+  color: $text
+  margin-top: 0
+  margin-bottom: $space-4
+
+h1
+  font-size: $text-5xl
+  font-weight: $font-bold
+  letter-spacing: $tracking-tight
+  +mobile
+    font-size: $text-4xl
+
+h2
+  font-size: $text-4xl
+  +mobile
+    font-size: $text-3xl
+
+h3
+  font-size: $text-3xl
+  +mobile
+    font-size: $text-2xl
+
+h4
+  font-size: $text-2xl
+
+h5
+  font-size: $text-xl
+
+h6
+  font-size: $text-lg
+
+// Paragraphs
+p
+  margin-top: 0
+  margin-bottom: $space-4
+
+  &:last-child
+    margin-bottom: 0
+
+// Links
+a
+  color: $primary
+  text-decoration: none
+  transition: color $transition
+  outline: none
+
+  &:hover
+    color: $primary-dark
+
+  &:focus-visible
+    outline: 2px solid $primary
+    outline-offset: 2px
+    border-radius: $radius-sm
+
+// Images
+img
+  max-width: 100%
+  height: auto
+  display: block
+
+// Main content area
+main
+  display: block
+  min-height: calc(100vh - 200px)
+  padding-top: 80px
+
+// Selection
+::selection
+  background-color: $primary
+  color: $white

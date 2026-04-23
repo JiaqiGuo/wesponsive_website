@@ -1,1 +1,15 @@
 wp-config.php
+
+# Local DB dumps — never commit (contains user password hashes, secrets)
+*.sql
+
+# WordPress runtime
+wp-content/debug.log
+wp-content/uploads/
+
+# Editor / tooling state
+.claude/
+.omc/
+.idea/
+.vscode/
+.DS_Store

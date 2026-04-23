@@ -1,0 +1,303 @@
+// ===========================================
+// WESPONSIVE - ABOUT PAGE STYLES
+// ===========================================
+
+// About Hero
+.about-hero
+  +section-padding
+  background: linear-gradient(135deg, $background 0%, $white 100%)
+  text-align: center
+
+  +mobile
+    padding-top: $space-10
+    padding-bottom: $space-10
+
+  .section-header
+    max-width: 800px
+
+    +mobile
+      padding-left: $space-4
+      padding-right: $space-4
+
+// Story Section
+.story-section
+  +section-padding
+  background-color: $white
+
+.story-content
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: $space-12
+  align-items: center
+
+  +tablet
+    grid-template-columns: 1fr
+    gap: $space-8
+
+  +mobile
+    gap: $space-6
+
+.story-content-centered
+  max-width: 800px
+  margin: 0 auto
+  text-align: center
+
+  +mobile
+    padding-left: $space-4
+    padding-right: $space-4
+
+  h2
+    margin-bottom: $space-6
+
+    +mobile
+      font-size: $text-2xl
+      margin-bottom: $space-4
+
+  p
+    color: $text-light
+    margin-bottom: $space-4
+    line-height: $leading-relaxed
+
+    +mobile
+      font-size: $text-base
+      margin-bottom: $space-3
+
+    &:last-child
+      margin-bottom: 0
+
+.story-text
+  h2
+    margin-bottom: $space-6
+
+  p
+    color: $text-light
+    margin-bottom: $space-4
+    line-height: $leading-relaxed
+
+    &:last-child
+      margin-bottom: 0
+
+.story-image
+  position: relative
+
+  img
+    width: 100%
+    border-radius: $radius-lg
+    box-shadow: $shadow-lg
+
+  // Decorative element
+  &::after
+    content: ''
+    position: absolute
+    top: -20px
+    right: -20px
+    width: 100px
+    height: 100px
+    background-color: rgba($primary, 0.1)
+    border-radius: $radius-lg
+    z-index: -1
+
+    +mobile
+      display: none
+
+// Values Section
+.values-section
+  +section-padding
+  background-color: $background
+
+.values-grid
+  +grid(3, $space-8)
+
+  +tablet
+    grid-template-columns: repeat(2, 1fr)
+    gap: $space-6
+
+  +mobile
+    grid-template-columns: 1fr
+    gap: $space-4
+
+.value-card
+  +card
+  padding: $space-8
+  text-align: center
+  cursor: default
+
+  +tablet
+    padding: $space-6
+
+  +mobile
+    padding: $space-5
+
+  .value-icon
+    +flex-center
+    width: 72px
+    height: 72px
+    margin: 0 auto $space-6
+    background-color: rgba($primary, 0.1)
+    border-radius: $radius-lg
+    color: $primary
+
+    +mobile
+      width: 56px
+      height: 56px
+      margin-bottom: $space-4
+
+    svg
+      width: 36px
+      height: 36px
+
+      +mobile
+        width: 28px
+        height: 28px
+
+  .value-title
+    font-size: $text-xl
+    font-weight: $font-semibold
+    margin-bottom: $space-3
+
+    +mobile
+      font-size: $text-lg
+      margin-bottom: $space-2
+
+  .value-description
+    font-size: $text-base
+    color: $text-light
+    line-height: $leading-relaxed
+    margin: 0
+
+    +mobile
+      font-size: $text-sm
+
+// Team Section
+.team-section
+  +section-padding
+  background-color: $white
+
+.team-grid
+  +grid(4, $space-8)
+
+  +tablet
+    grid-template-columns: repeat(2, 1fr)
+
+  +mobile
+    grid-template-columns: 1fr
+
+.team-card
+  text-align: center
+
+  .team-image
+    width: 100%
+    aspect-ratio: 1
+    border-radius: $radius-lg
+    object-fit: cover
+    margin-bottom: $space-4
+
+  .team-name
+    font-size: $text-lg
+    font-weight: $font-semibold
+    margin-bottom: $space-1
+
+  .team-role
+    font-size: $text-sm
+    color: $text-light
+    margin-bottom: $space-3
+
+  .team-social
+    display: flex
+    justify-content: center
+    gap: $space-2
+
+    a
+      +flex-center
+      width: 36px
+      height: 36px
+      border-radius: $radius
+      color: $text-light
+      transition: all $transition
+
+      &:hover
+        background-color: rgba($primary, 0.1)
+        color: $primary
+
+      svg
+        width: 18px
+        height: 18px
+
+// Timeline/History Section
+.timeline-section
+  +section-padding
+  background-color: $background-alt
+
+.timeline
+  max-width: 800px
+  margin: 0 auto
+  position: relative
+
+  &::before
+    content: ''
+    position: absolute
+    left: 50%
+    top: 0
+    bottom: 0
+    width: 2px
+    background-color: $border
+    transform: translateX(-50%)
+
+    +mobile
+      left: 20px
+
+.timeline-item
+  display: flex
+  gap: $space-8
+  margin-bottom: $space-12
+  position: relative
+
+  +mobile
+    flex-direction: column
+    padding-left: $space-12
+    gap: $space-4
+
+  &:last-child
+    margin-bottom: 0
+
+  &::before
+    content: ''
+    position: absolute
+    left: 50%
+    top: 0
+    width: 16px
+    height: 16px
+    background-color: $primary
+    border: 4px solid $white
+    border-radius: $radius-full
+    transform: translateX(-50%)
+    z-index: 1
+
+    +mobile
+      left: 20px
+
+.timeline-year
+  flex: 1
+  text-align: right
+  font-family: $font-heading
+  font-size: $text-2xl
+  font-weight: $font-bold
+  color: $primary
+  padding-top: $space-1
+
+  +mobile
+    text-align: left
+    font-size: $text-xl
+
+.timeline-content
+  flex: 1
+  padding-top: $space-1
+
+  h4
+    font-size: $text-lg
+    margin-bottom: $space-2
+
+  p
+    font-size: $text-base
+    color: $text-light
+    margin: 0
