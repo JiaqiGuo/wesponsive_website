@@ -41,6 +41,6 @@ jobs:
 
       - name: Check the site
         run: |
-          for path in / /services/ /contact/ /simple-mail/ /simple-mail/privacy/; do
+          for path in / /services/ /contact/ /about/ /simple-mail/ /simple-mail/privacy/ /privacy-policy/ /terms/; do
             curl -fsS --retry 3 --retry-delay 5 -o /dev/null -w "%{http_code} $path\n" "https://wesponsive.com$path"
           done
