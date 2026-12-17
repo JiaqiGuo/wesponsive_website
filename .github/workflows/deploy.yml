@@ -1,9 +1,22 @@
 name: Deploy to Server
 
+# wesponsive.com is a static site: nginx serves /var/www/wesponsive.com-static and never runs PHP.
+# This copies the files in static/ there. It adds and updates files, it never deletes any.
 on:
   push:
     branches:
       - master
+    paths:
+      - 'static/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -11,32 +24,23 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy to server
-        uses: appleboy/ssh-action@v1.0.3
+        uses: actions/checkout@v5
         with:
-          host: 167.99.190.221
-          username: jiaqiguo
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
-          script: |
-            cd /var/www/wesponsive.com
+          sparse-checkout: static
 
-            # Backup wp-config.php
-            sudo cp wp-config.php /tmp/wp-config-backup.php 2>/dev/null || true
+      - name: Copy static pages
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
+          echo "# 167.99.190.221:22 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+167.99.190.221 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIESxDGaeyiGeX970qEF0ZC+h0teAxzF8Q0tTFnC0Q3Bu" > ~/.ssh/known_hosts
+          rsync -rtz --chmod=D755,F644 --rsync-path='sudo -u www-data rsync' -e 'ssh -i ~/.ssh/key' \
+            static/ jiaqiguo@167.99.190.221:/var/www/wesponsive.com-static/
 
-            # Pull latest changes
-            sudo git fetch origin master
-            sudo git reset --hard origin/master
-
-            # Restore wp-config.php
-            sudo cp /tmp/wp-config-backup.php wp-config.php 2>/dev/null || true
-
-            # Set permissions
-            sudo chown -R www-data:www-data /var/www/wesponsive.com
-            sudo find /var/www/wesponsive.com -type d -exec chmod 755 {} \;
-            sudo find /var/www/wesponsive.com -type f -exec chmod 644 {} \;
-            sudo chmod 600 /var/www/wesponsive.com/wp-config.php
-
-            echo "Deployed successfully at $(date)"
+      - name: Check the site
+        run: |
+          for path in / /services/ /contact/ /simple-mail/ /simple-mail/privacy/; do
+            curl -fsS --retry 3 --retry-delay 5 -o /dev/null -w "%{http_code} $path\n" "https://wesponsive.com$path"
+          done
