@@ -33,7 +33,9 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
+          # The secret was pasted with other line endings; ssh only reads Unix ones.
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/key && chmod 600 ~/.ssh/key
+          echo "key: $(wc -l < ~/.ssh/key) lines, header ok: $(head -1 ~/.ssh/key | grep -c '^-----BEGIN .*PRIVATE KEY-----$'), footer ok: $(grep -c '^-----END .*PRIVATE KEY-----$' ~/.ssh/key)"
           echo "167.99.190.221 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIESxDGaeyiGeX970qEF0ZC+h0teAxzF8Q0tTFnC0Q3Bu" > ~/.ssh/known_hosts
           rsync -rtz --chmod=D755,F644 --rsync-path='sudo -u www-data rsync' -e 'ssh -i ~/.ssh/key' \
             static/ jiaqiguo@167.99.190.221:/var/www/wesponsive.com-static/
