@@ -34,8 +34,7 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
-          echo "# 167.99.190.221:22 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
-167.99.190.221 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIESxDGaeyiGeX970qEF0ZC+h0teAxzF8Q0tTFnC0Q3Bu" > ~/.ssh/known_hosts
+          echo "167.99.190.221 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIESxDGaeyiGeX970qEF0ZC+h0teAxzF8Q0tTFnC0Q3Bu" > ~/.ssh/known_hosts
           rsync -rtz --chmod=D755,F644 --rsync-path='sudo -u www-data rsync' -e 'ssh -i ~/.ssh/key' \
             static/ jiaqiguo@167.99.190.221:/var/www/wesponsive.com-static/
 
