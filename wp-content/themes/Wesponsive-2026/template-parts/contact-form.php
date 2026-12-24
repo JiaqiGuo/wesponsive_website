@@ -17,7 +17,7 @@ $ws_icons = array( 'web' => 'monitor', 'app' => 'smartphone', 'host' => 'server'
 
 $ws_required = '<span class="ws-field__req" aria-hidden="true">*</span>';
 ?>
-<form class="ws-frame ws-quote" action="mailto:info@wesponsive.com" method="post" enctype="text/plain">
+<form class="ws-frame ws-quote" method="dialog"><?php // Without the script below, "dialog" sends nothing; a plain form would put the answers in the address. ?>
 	<?php wesponsive_stars(); ?>
 
 	<fieldset class="ws-choose">
@@ -68,6 +68,7 @@ $ws_required = '<span class="ws-field__req" aria-hidden="true">*</span>';
 		<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 42 42 6M12 6h30v30"/></svg>
 	</button>
 	<p class="ws-quote__note"><?php esc_html_e( 'We use what you send to answer you.', 'wesponsive' ); ?> <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy policy', 'wesponsive' ); ?></a></p>
+	<noscript><p class="ws-quote__note"><?php esc_html_e( 'This form needs JavaScript. You can also write to', 'wesponsive' ); ?> <a href="mailto:info@wesponsive.com">info@wesponsive.com</a>.</p></noscript>
 	<div class="ws-quote__result" id="ws-quote-result" role="status"></div>
 	<template id="ws-quote-sent">
 		<p class="ws-h3"><?php esc_html_e( 'Thank you. Your enquiry is on its way to us.', 'wesponsive' ); ?></p>
