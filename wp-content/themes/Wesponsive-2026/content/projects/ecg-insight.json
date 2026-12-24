@@ -1,0 +1,146 @@
+{
+  "slug": "ecg-insight",
+  "title": "ECG Insight",
+  "url": "https://ecginsight.app/",
+  "app_store": "https://apps.apple.com/app/id6786980636",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "app-development",
+    "web-development"
+  ],
+  "kind": "iPhone and Apple Watch app",
+  "excerpt": "A viewer for the ECGs an Apple Watch already records. It draws and measures the trace, and leaves the diagnosis to clinicians.",
+  "color": "#16233F",
+  "platform": [
+    "iOS 17",
+    "watchOS 10",
+    "HealthKit",
+    "StoreKit",
+    "React"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "An Apple Watch with Apple’s ECG app can record a 30-second, single-lead ECG and save it to Apple Health. ECG Insight reads those recordings, with permission, and gives them a proper viewer. There is no extra sensor and no manual upload."
+    },
+    {
+      "type": "image",
+      "file": "01-website.jpg",
+      "alt": "The ecginsight.app home page, headed Read between the heartbeats, beside a phone showing an ECG strip, heart rate and HRV figures",
+      "caption": "The product website, with an illustration of a recording."
+    },
+    {
+      "type": "h",
+      "text": "What it does not do"
+    },
+    {
+      "type": "p",
+      "text": "ECG Insight is not a medical device and does not diagnose. It does not classify rhythms or look for abnormal beats. When a label such as Sinus Rhythm appears, it comes from Apple’s ECG app, and the example on the website says so directly beneath the label."
+    },
+    {
+      "type": "h",
+      "text": "Calipers and an average"
+    },
+    {
+      "type": "p",
+      "text": "The trace can be panned and zoomed. In Measure mode, two calipers snap to the beats and give the time between them. Heartbeat Signature lines up the beats of one recording and averages them into a single clean shape."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "02-calipers.jpg",
+          "alt": "ECG Insight in Measure mode, two calipers on a blue trace reading 1,857 milliseconds, 65 bpm average, 3 beats",
+          "caption": "Measure mode, enlarged. App Store artwork."
+        },
+        {
+          "file": "03-heartbeat-signature.jpg",
+          "alt": "The Heartbeat Signature card, one smooth averaged heartbeat below part of the recording it was calculated from",
+          "caption": "Heartbeat Signature, an average of 32 beats. App Store artwork."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "The waveform stays on the phone"
+    },
+    {
+      "type": "p",
+      "text": "Intervals, heart rate and variability are calculated on the iPhone, and no account is needed. The exception is a written AI explanation, which comes from a server. It runs only when asked, and receives the question with a de-identified text summary. The waveform is not sent. A PDF or CSV can be exported for a doctor’s visit."
+    },
+    {
+      "type": "h",
+      "text": "Twelve short guides"
+    },
+    {
+      "type": "p",
+      "text": "The vocabulary around an ECG is hard going. On the website, twelve illustrated guides cover rhythms, intervals and how to take a clean recording. Each carries the same reminder that it is education and no substitute for a clinician."
+    },
+    {
+      "type": "image",
+      "file": "04-learn-guides.jpg",
+      "alt": "The Understand your ECG page, with six guide cards that each pair a drawn ECG strip with a short explanation",
+      "caption": "Six of the twelve guides on ecginsight.app/learn. The strips are illustrations."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Seller is Wesponsive Digital Inc.; first released 17 September 2026",
+      "source": "https://apps.apple.com/ca/app/id6786980636 (iTunes lookup API, id 6786980636)"
+    },
+    {
+      "claim": "Reads 30-second single-lead ECGs from Apple Health with permission; no extra sensor or manual upload",
+      "source": "https://ecginsight.app/ hero, How it works and FAQ"
+    },
+    {
+      "claim": "Not a medical device; no diagnosis",
+      "source": "https://ecginsight.app/ medical disclaimer; https://apps.apple.com/ca/app/id6786980636 description"
+    },
+    {
+      "claim": "Does not classify rhythms or detect abnormal beats; classification is Apple's",
+      "source": "https://ecginsight.app/privacy Overview; https://ecginsight.app/ hero illustration"
+    },
+    {
+      "claim": "Pan, zoom and Measure; calipers snap to each beat",
+      "source": "https://apps.apple.com/ca/app/id6786980636 screenshots 1 and 2"
+    },
+    {
+      "claim": "Heartbeat Signature averages beats aligned on the R-peak; example uses 32",
+      "source": "https://apps.apple.com/ca/app/id6786980636 screenshot 4"
+    },
+    {
+      "claim": "Statistics are computed on the iPhone; no account required",
+      "source": "https://ecginsight.app/privacy On-device processing and Security"
+    },
+    {
+      "claim": "AI request is opt-in and sends the question and a de-identified summary, not raw waveforms",
+      "source": "https://ecginsight.app/privacy AI insights"
+    },
+    {
+      "claim": "PDF and CSV export",
+      "source": "https://ecginsight.app/ features"
+    },
+    {
+      "claim": "Twelve guides, each with an educational disclaimer",
+      "source": "https://ecginsight.app/learn and its twelve linked pages in https://ecginsight.app/sitemap.xml"
+    },
+    {
+      "claim": "iOS 17 and watchOS 10 or later",
+      "source": "https://apps.apple.com/ca/app/id6786980636 Compatibility"
+    },
+    {
+      "claim": "Subscriptions managed through StoreKit",
+      "source": "https://ecginsight.app/privacy Information we collect"
+    },
+    {
+      "claim": "Website is a React single-page app",
+      "source": "https://ecginsight.app/ JavaScript bundle /assets/index-BQ5OvffA.js"
+    },
+    {
+      "claim": "Recording needs an Apple Watch Series 4 or later",
+      "source": "https://ecginsight.app/ Availability and https://ecginsight.app/learn/how-to-record"
+    }
+  ]
+}

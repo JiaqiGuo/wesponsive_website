@@ -1,53 +1,41 @@
 <?php
 /**
- * The template for displaying archive pages
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ * Archives. Category, tag, author and date archives are Insights views:
+ * the same topics and rows as the posts page, under their own title.
+ * Anything else (e.g. a custom taxonomy without its own template) gets its own title.
  *
  * @package Wesponsive
  */
 
 get_header();
-?>
 
-	<div id="primary" class="content-area">
-		<main id="main" class="site-main">
+$ws_insights_url = wesponsive_insights_url();
 
-		<?php if ( have_posts() ) : ?>
+if ( is_category() || is_tag() || is_author() || is_date() ) {
+	add_filter( 'get_the_archive_title_prefix', '__return_empty_string' ); // "December 2026", not "Month: December 2026".
+	$ws_label = trim( wp_strip_all_tags( get_the_archive_title() ) );
+	$ws_label = $ws_label ? $ws_label : get_bloginfo( 'name' ); // authors without a display name
+	$ws_desc  = is_category() || is_tag() ? wp_strip_all_tags( term_description() ) : '';
 
-			<header class="page-header">
-				<?php
-				the_archive_title( '<h1 class="page-title">', '</h1>' );
-				the_archive_description( '<div class="archive-description">', '</div>' );
-				?>
-			</header><!-- .page-header -->
+	get_template_part( 'template-parts/content', 'insights', array(
+		'title'  => $ws_label,
+		'crumbs' => array(
+			array( __( 'Insights', 'wesponsive' ), $ws_insights_url ),
+			array( $ws_label, '' ),
+		),
+		'lead'   => $ws_desc ? $ws_desc : __( 'Notes on building and running websites and apps.', 'wesponsive' ),
+	) );
+} else {
+	$ws_label = wp_strip_all_tags( get_the_archive_title() );
 
-			<?php
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
+	get_template_part( 'template-parts/content', 'insights', array(
+		'title'  => $ws_label,
+		'lead'   => wp_strip_all_tags( get_the_archive_description() ),
+		'crumbs' => array( array( $ws_label, '' ) ),
+		'filter' => false,
+	) );
+}
 
-				/*
-				 * Include the Post-Type-specific template for the content.
-				 * If you want to override this in a child theme, then include a file
-				 * called content-___.php (where ___ is the Post Type name) and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', get_post_type() );
+get_template_part( 'template-parts/cta' );
 
-			endwhile;
-
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-		</main><!-- #main -->
-	</div><!-- #primary -->
-
-<?php
-get_sidebar();
 get_footer();

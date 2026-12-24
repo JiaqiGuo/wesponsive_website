@@ -1,0 +1,124 @@
+{
+  "slug": "timer-on-the-lock-screen",
+  "title": "Putting a timer on the Lock Screen",
+  "category": "Apps",
+  "excerpt": "What an iPhone Live Activity can do, where it stops, and how to plan for the evening nobody presses stop.",
+  "date": "2026-12-14",
+  "cover": "hourly/05-timer-wide.jpg",
+  "cover_alt": "Hourly’s running timer enlarged over an iPhone Lock Screen",
+  "body": [
+    {
+      "type": "p",
+      "text": "A timer is only useful if you can see it, and a phone spends most of its day locked. On iPhone the answer is a Live Activity: a small card that an app keeps on the Lock Screen and, on phones that have one, in the Dynamic Island. Two of our own apps use one, for very different things."
+    },
+    {
+      "type": "p",
+      "text": "Hourly times paid work. Its card shows the project, the client and the minutes so far.",
+      "project": "hourly"
+    },
+    {
+      "type": "p",
+      "text": "Burpi times a baby’s feed. Its card shows which side the baby is on and has three buttons: switch side, pause and save.",
+      "project": "burpi"
+    },
+    {
+      "type": "image",
+      "file": "burpi/04-lock-screen-watch.jpg",
+      "alt": "A Burpi feed timer on the Lock Screen and on Apple Watch, each with Switch side, Pause and Save",
+      "caption": "The same feed on the Lock Screen and on Apple Watch, from getburpi.com."
+    },
+    {
+      "type": "h",
+      "text": "What the card is allowed to do"
+    },
+    {
+      "type": "p",
+      "text": "Apple sets the limits, and they are worth knowing before you ask for a quote."
+    },
+    {
+      "type": "list",
+      "items": [
+        "It needs an app. A website cannot place a Live Activity on the Lock Screen.",
+        "It lasts eight hours at most. Then the system ends it. The finished card can stay on the Lock Screen for up to four more hours.",
+        "It cannot fetch anything by itself. New information has to come from the app or from a push notification.",
+        "The owner of the phone can turn Live Activities off for any app."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "So the card is a window onto the app, and the app has to work without it. A delivery, a parking session or a workout fits well: each has a beginning, an end and one number that matters in between. A daily total has no end, and suits a Home Screen widget. Hourly uses one for exactly that."
+    },
+    {
+      "type": "h",
+      "text": "Plan for the person who forgets"
+    },
+    {
+      "type": "p",
+      "text": "The hard part of a timer is the evening nobody pressed stop. An app that saves ten hours for a five-hour job has made a mess that someone must clean up on Friday."
+    },
+    {
+      "type": "p",
+      "text": "After eight hours, Hourly shows a warning and offers to end the timer at an earlier time. You pick when you really stopped, and it saves only that. If your app records anything over time, ask early what happens when a person walks away. The answer shapes more screens than the timer itself."
+    },
+    {
+      "type": "image",
+      "file": "hourly/02-stop-at.jpg",
+      "alt": "Hourly warning that a timer has run for over eight hours, with a sheet to stop it at 6:00 PM",
+      "caption": "A timer at 9:53:45, about to be saved as 4 hours 55 minutes. App Store artwork."
+    },
+    {
+      "type": "h",
+      "text": "Doing less on purpose"
+    },
+    {
+      "type": "p",
+      "text": "Hourly has no teams, no approvals and no invoices. Its website says so, and points to the export for people who invoice elsewhere. Each missing feature is a screen that a freelancer never has to skip."
+    },
+    {
+      "type": "p",
+      "text": "Burpi does cover a lot, from feeds to vaccines. The restraint is in what comes first. Feed, Diaper and Sleep are large buttons at the bottom of the main screen, and everything else is a step further away. At three in the morning that order matters more than the length of the feature list."
+    },
+    {
+      "type": "h",
+      "text": "Before you commission an app"
+    },
+    {
+      "type": "p",
+      "text": "Write down the one thing a person will do most often, and where they will be when they do it. Standing at a door, holding a child, halfway through a call. Then ask whether it can be done without unlocking the phone."
+    },
+    {
+      "type": "p",
+      "text": "If it can, an app may be worth its cost. If people will mostly read, compare or fill in a form, a good website will reach them sooner, on every phone, with nothing to install. We build both, and the second is often the better place to start."
+    }
+  ],
+  "projects": [
+    "hourly",
+    "burpi"
+  ],
+  "facts": [
+    {
+      "claim": "Live Activity limits: eight hours active, up to four more on the Lock Screen, no network access of its own, can be deactivated in Settings",
+      "source": "https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities"
+    },
+    {
+      "claim": "Hourly’s Live Activity shows timer, task and client; Home Screen widget shows today’s total",
+      "source": "https://apps.apple.com/ca/app/id6804564122 description and screenshots"
+    },
+    {
+      "claim": "Hourly warns after 8 hours and can stop at an earlier time; example 9:53:45 saved as 4h 55m",
+      "source": "https://apps.apple.com/ca/app/id6804564122 screenshot"
+    },
+    {
+      "claim": "No teams, approvals or seats; does not send invoices; CSV export",
+      "source": "https://hourlylogs.com/"
+    },
+    {
+      "claim": "Burpi’s feed card has Switch side, Pause and Save",
+      "source": "https://getburpi.com/ Lock Screen & Apple Watch section"
+    },
+    {
+      "claim": "Feed, Diaper and Sleep buttons at the bottom of the Daily screen; vaccine schedule",
+      "source": "https://apps.apple.com/ca/app/id6767946999 screenshots and description"
+    }
+  ]
+}

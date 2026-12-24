@@ -1,0 +1,132 @@
+{
+  "slug": "super-nails",
+  "title": "Super Nails",
+  "url": "https://supernails.ca/",
+  "app_store": "",
+  "client": "Super Nails",
+  "year": "",
+  "services": [
+    "web-development"
+  ],
+  "kind": "Nail bar website",
+  "excerpt": "A Toronto nail bar’s website with 84 priced services, on screen and on a one-page list made for the printer.",
+  "color": "#E8623D",
+  "platform": [
+    "Next.js",
+    "Payload CMS"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "Most of this website is a price list. Super Nails, a nail bar at 943 Kingston Road in Toronto, offers 84 priced services, from $5 for cuticle removal to $95 for a shellac manicure and pedicure together. We built the site so that each one can be found, on a phone or on paper."
+    },
+    {
+      "type": "image",
+      "file": "01-storefront.jpg",
+      "alt": "About page of the Super Nails site, with the heading Beauty at Your Fingertips above a night photograph of the lit storefront",
+      "caption": "The About page opens on the shop as it looks from the street at night."
+    },
+    {
+      "type": "h",
+      "text": "Nine tabs of prices"
+    },
+    {
+      "type": "p",
+      "text": "The services page sorts everything into nine groups, from manicures to waxing. Picking a group swaps the cards in place. A card gives the name and the price, nearly always the minutes in the chair, and usually a sentence about what is done."
+    },
+    {
+      "type": "image",
+      "file": "02-services.jpg",
+      "alt": "Services page with the Designs and Add-Ons tab selected, showing six cards for French, ombré, chrome, cat eye and add-on designs with prices and minutes",
+      "caption": "Designs and add-ons, one of the nine groups."
+    },
+    {
+      "type": "h",
+      "text": "The same prices, on paper"
+    },
+    {
+      "type": "p",
+      "text": "A button above the tabs opens the whole list as a single sheet. It is laid out for letter paper, the nine groups numbered and set in three columns, with the salon’s phone number and address along the bottom. Print / Save PDF sends it to the printer."
+    },
+    {
+      "type": "image",
+      "file": "03-price-list.jpg",
+      "alt": "Close view of the Super Nails price list, with numbered sections for manicure, nail extensions and other services beside a Print / Save PDF button",
+      "caption": "Part of the printable price list, open over the services page."
+    },
+    {
+      "type": "h",
+      "text": "Black, off-white and other people’s nails"
+    },
+    {
+      "type": "p",
+      "text": "The interface stays almost colourless, so the lilac, red and chrome in the gallery come from the photographs. Those pictures, and a muted film of the studio that plays sound on a tap, are served from Payload CMS. The salon has its own login in the footer."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "04-phone-services.jpg",
+          "alt": "Services page on a phone, with nine group buttons wrapped over four rows and the Regular Manicure card at $30 for 30 minutes",
+          "caption": "On a phone all nine groups stay visible."
+        },
+        {
+          "file": "05-phone-gallery.jpg",
+          "alt": "Gallery page on a phone, with close photographs of finished nail sets in two columns",
+          "caption": "The gallery on a phone."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Appointments are made on Fresha. Every Book button opens the salon’s Fresha page, and Book stays in the header at each screen size."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Address, 943 Kingston Rd, Toronto",
+      "source": "https://supernails.ca/contact"
+    },
+    {
+      "claim": "84 priced services in nine groups; lowest $5 (cuticle removal), highest $95 (shellac mani + shellac pedi)",
+      "source": "https://supernails.ca/super-nails-price-list.html"
+    },
+    {
+      "claim": "Nine service tabs that swap cards showing price, minutes and description",
+      "source": "https://supernails.ca/services"
+    },
+    {
+      "claim": "Prices on the tabs agree with the printable list",
+      "source": "https://supernails.ca/services compared with https://supernails.ca/super-nails-price-list.html"
+    },
+    {
+      "claim": "Letter-size print stylesheet (@page size: letter) and a Print / Save PDF button",
+      "source": "https://supernails.ca/super-nails-price-list.html"
+    },
+    {
+      "claim": "Next.js and Payload",
+      "source": "HTTP response header x-powered-by: Next.js, Payload on https://supernails.ca/"
+    },
+    {
+      "claim": "Photos and film served from Payload media",
+      "source": "Media URLs under https://supernails.ca/api/media/file/"
+    },
+    {
+      "claim": "Studio film autoplays muted, with a Tap for sound control",
+      "source": "https://supernails.ca/"
+    },
+    {
+      "claim": "Book links go to Fresha",
+      "source": "https://supernails.ca/ and https://supernails.ca/contact"
+    },
+    {
+      "claim": "Owner login in the footer",
+      "source": "https://supernails.ca/"
+    },
+    {
+      "claim": "We built the site",
+      "source": "Owner’s statement"
+    }
+  ]
+}

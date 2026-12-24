@@ -1,0 +1,129 @@
+{
+  "slug": "prestroll",
+  "title": "PreStroll",
+  "url": "https://prestroll.com/",
+  "app_store": "",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "app-development",
+    "web-development"
+  ],
+  "kind": "Desktop app and browser 3D viewer",
+  "excerpt": "An early-access desktop app that turns a SketchUp model into a lit room, and a viewer for walking through it in a browser.",
+  "color": "#9A4520",
+  "platform": [
+    "Desktop app for macOS and Windows, in early access",
+    "Blender Cycles light baking on the user’s own computer",
+    "WebGPU viewer with WebGL 2 fallback, built on Three.js",
+    "Site and app in English and Simplified Chinese"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "A render shows a room from one spot. PreStroll sends the client the room itself, to look around in a browser. We built the desktop app that prepares the scene, the viewer that opens it in a browser, and the bilingual site around both. The app is in early access and its first public release is still to come. The viewer already runs on the site, with a sample living room."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "01-entrance-day.jpg",
+          "alt": "The sample living room in the PreStroll viewer by day, with sunlight from the window falling across a pale rug and a green sofa",
+          "caption": "Entrance view, day lighting."
+        },
+        {
+          "file": "02-entrance-evening.jpg",
+          "alt": "The same view of the sample living room in the evening, lit warm by a pendant and a floor lamp",
+          "caption": "The same view, evening lighting."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "The light is worked out before you arrive"
+    },
+    {
+      "type": "p",
+      "text": "Soft shadows and bounced light take a lot of computing. PreStroll does that work once, on the designer’s own machine, with Blender’s Cycles engine, and stores the result with the room. The visitor’s phone only has to show it. The sample room carries two such bakes, day and evening. The site puts the time for both at about two minutes on an M1 Pro MacBook."
+    },
+    {
+      "type": "h",
+      "text": "Repaint the walls, keep the shadows"
+    },
+    {
+      "type": "p",
+      "text": "Colour is stored apart from light. A visitor can change oak to walnut or white walls to sage, and the patch of sun on the rug stays where it was. On the design side, material edits belong to the PreStroll project and not to the SketchUp file, so importing a revised model does not wipe them."
+    },
+    {
+      "type": "image",
+      "file": "03-finishes.jpg",
+      "alt": "The sample room with walnut wood, sage walls and a sand sofa chosen in the Finishes panel at the top right",
+      "caption": "Walnut, sage and sand picked in the Finishes panel."
+    },
+    {
+      "type": "h",
+      "text": "A guide for people who write code"
+    },
+    {
+      "type": "p",
+      "text": "PreStroll is also designed to export a walkthrough as a ZIP for the studio’s own server, where its page can be restyled with CSS and driven from JavaScript. The developer guide covers the route from unzipping to going online, with ten worked examples written for the same sample room."
+    },
+    {
+      "type": "image",
+      "file": "04-material-switcher.jpg",
+      "alt": "PreStroll developer guide page titled A material switcher, showing the sample room with a rust sofa, four colour buttons and the start of the code",
+      "caption": "One of the ten examples in the developer guide."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Desktop app for macOS and Windows; early access while the desktop release is prepared",
+      "source": "https://prestroll.com/"
+    },
+    {
+      "claim": "Release 0.1.0 is marked Upcoming, not released yet",
+      "source": "https://prestroll.com/changelog/"
+    },
+    {
+      "claim": "Baking uses Blender Cycles on the user's own computer",
+      "source": "https://prestroll.com/product/#lighting"
+    },
+    {
+      "claim": "Day and evening lighting sets baked on an M1 Pro MacBook, about two minutes for both",
+      "source": "https://prestroll.com/product/#lighting"
+    },
+    {
+      "claim": "Finish changes leave the baked light as it is; the demo offers oak/walnut, white/sage, moss/sand",
+      "source": "https://prestroll.com/product/#materials and https://prestroll.com/#demo"
+    },
+    {
+      "claim": "Material edits are saved with the project, not the model, and survive re-import",
+      "source": "https://prestroll.com/changelog/"
+    },
+    {
+      "claim": "WebGPU with WebGL 2 fallback",
+      "source": "https://prestroll.com/product/ (At a glance)"
+    },
+    {
+      "claim": "The viewer is built on Three.js",
+      "source": "Library banner in https://prestroll.com/demo/viewer-BjIuwrkO.js"
+    },
+    {
+      "claim": "ZIP export for your own server is part of the upcoming release, with CSS, JavaScript and a documented API",
+      "source": "https://prestroll.com/changelog/"
+    },
+    {
+      "claim": "Ten finished examples written for the sample living room",
+      "source": "https://prestroll.com/developers/examples/"
+    },
+    {
+      "claim": "English and Simplified Chinese site and desktop interface",
+      "source": "https://prestroll.com/zh/ and https://prestroll.com/product/#desktop"
+    },
+    {
+      "claim": "Field colour is taken from the site's rust accent",
+      "source": "https://prestroll.com/assets/ stylesheet, --accent:#9a4520"
+    }
+  ]
+}

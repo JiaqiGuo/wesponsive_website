@@ -1,55 +1,68 @@
 <?php
 /**
- * The template for displaying search results pages
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#search-result
+ * Search: the query itself, set huge in the frame and editable, then the results.
  *
  * @package Wesponsive
  */
 
 get_header();
+
+global $wp_query;
+
+$ws_query = trim( get_search_query( false ) );
+$ws_found = (int) $wp_query->found_posts;
 ?>
 
-	<section id="primary" class="content-area">
-		<main id="main" class="site-main">
-
-		<?php if ( have_posts() ) : ?>
-
-			<header class="page-header">
-				<h1 class="page-title">
-					<?php
-					/* translators: %s: search query. */
-					printf( esc_html__( 'Search Results for: %s', 'wesponsive' ), '<span>' . get_search_query() . '</span>' );
-					?>
-				</h1>
-			</header><!-- .page-header -->
-
+<header class="ws-pagehead ws-find">
+	<div class="ws-wrap">
+		<?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => array( array( __( 'Search', 'wesponsive' ), '' ) ) ) ); ?>
+		<form class="ws-find__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<div class="ws-frame ws-find__frame">
+				<?php wesponsive_stars(); ?>
+				<label class="screen-reader-text" for="ws-find-field"><?php esc_html_e( 'Search this site', 'wesponsive' ); ?></label>
+				<input id="ws-find-field" class="ws-find__field" type="search" name="s" value="<?php echo esc_attr( $ws_query ); ?>" placeholder="<?php esc_attr_e( 'Search', 'wesponsive' ); ?>" autocomplete="off" enterkeyhint="search">
+			</div>
+			<button class="ws-find__submit" type="submit">
+				<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 24h44M25 3l21 21-21 21"/></svg>
+				<span><?php esc_html_e( 'Search', 'wesponsive' ); ?></span>
+			</button>
+		</form>
+		<h1 class="ws-find__count">
 			<?php
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
+			if ( '' === $ws_query ) {
+				esc_html_e( 'Search insights, work and pages', 'wesponsive' );
+			} else {
+				printf(
+					/* translators: 1: number of results, 2: search query. */
+					esc_html( _n( '%1$s result for “%2$s”', '%1$s results for “%2$s”', $ws_found, 'wesponsive' ) ),
+					esc_html( number_format_i18n( $ws_found ) ),
+					esc_html( $ws_query )
+				);
+			}
+			?>
+		</h1>
+	</div>
+</header>
 
-				/**
-				 * Run the loop for the search to output the results.
-				 * If you want to overload this in a child theme then include a file
-				 * called content-search.php and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', 'search' );
-
-			endwhile;
-
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-		</main><!-- #main -->
-	</section><!-- #primary -->
+<section class="ws-section ws-insights" aria-label="<?php esc_attr_e( 'Search results', 'wesponsive' ); ?>">
+	<div class="ws-wrap">
+		<?php if ( have_posts() ) : ?>
+			<ol class="ws-rows" role="list">
+				<?php
+				while ( have_posts() ) :
+					the_post();
+					get_template_part( 'template-parts/content', 'search' );
+				endwhile;
+				?>
+			</ol>
+			<?php wesponsive_posts_pagination( __( 'Search results pages', 'wesponsive' ) ); ?>
+		<?php else : ?>
+			<?php get_template_part( 'template-parts/content', 'none' ); ?>
+		<?php endif; ?>
+	</div>
+</section>
 
 <?php
-get_sidebar();
+get_template_part( 'template-parts/cta' );
+
 get_footer();

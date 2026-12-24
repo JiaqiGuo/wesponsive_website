@@ -1,0 +1,135 @@
+{
+  "slug": "small-shop-website-first-job",
+  "title": "What a small shop’s website should do first",
+  "category": "Websites",
+  "excerpt": "Price, place, hours and one clear next step, seen on the sites of a nail bar, a noodle group and a wood shop.",
+  "date": "2026-12-22",
+  "cover": "super-nails/cover.jpg",
+  "cover_alt": "Super Nails’ lit storefront at night, below a row of photographs from its gallery",
+  "body": [
+    {
+      "type": "p",
+      "text": "People rarely visit a local shop’s website for pleasure. They want to know what it costs, whether it is open and how to get there, sometimes while already on the way. A site that answers those questions in a few seconds has done most of its work. Three sites we built show what that looks like in different trades."
+    },
+    {
+      "type": "h",
+      "text": "Put the prices up"
+    },
+    {
+      "type": "p",
+      "text": "Super Nails, a nail bar in Toronto, lists 84 services with a price on every one, and minutes for nearly all. They are sorted into nine groups, so a visitor sees a handful at a time. The same list opens as a single sheet that fits letter paper, for a customer or for the counter.",
+      "project": "super-nails"
+    },
+    {
+      "type": "p",
+      "text": "Many owners hesitate to publish prices. If yours vary, publish a starting price and say what changes it. Super Nails does this on its price list, with “up” beside its add-on designs. A visitor who finds no figure at all has to phone, or look elsewhere."
+    },
+    {
+      "type": "image",
+      "file": "super-nails/04-phone-services.jpg",
+      "alt": "Super Nails services page on a phone, with nine group buttons above a manicure card showing $30 and 30 minutes",
+      "caption": "Price and minutes on each card, with Book in the header."
+    },
+    {
+      "type": "h",
+      "text": "One main button, and it should go somewhere useful"
+    },
+    {
+      "type": "p",
+      "text": "On Super Nails that button is Book, and it stays in the header on a phone. It opens the salon’s page on Fresha, a booking service. A small shop does not need its own booking system. It needs the button to be where the thumb is."
+    },
+    {
+      "type": "p",
+      "text": "Hey Noodles has a different problem: seven restaurants. An order sent to the wrong kitchen helps nobody, so Order Now leads to the list of locations first. Each one has its address and its own order link. The extra step is there because the customer has a real choice to make.",
+      "project": "hey-noodles"
+    },
+    {
+      "type": "h",
+      "text": "Answer the costly question early"
+    },
+    {
+      "type": "p",
+      "text": "Every trade has a question that stops a sale when it is answered late. For an online shop it is delivery. mutoumise ships solid wood objects from Canada, and states the shipping price, the expected arrival dates and the approximate US import duty right under Add to cart.",
+      "project": "mutoumise"
+    },
+    {
+      "type": "image",
+      "file": "mutoumise/05-phone-product.jpg",
+      "alt": "A mutoumise shoe horn page on a phone, with shipping, duty and delivery dates listed under the Add to cart button",
+      "caption": "Shipping, duty and dates, before the cart."
+    },
+    {
+      "type": "p",
+      "text": "For a restaurant it may be allergens or parking. For a clinic it may be whether new patients are accepted. You already know yours: it is the one your staff answer on the phone all day. Put it on the page."
+    },
+    {
+      "type": "h",
+      "text": "Address and hours on every page"
+    },
+    {
+      "type": "p",
+      "text": "Visitors do not always arrive through the front door. A search may drop them on the gallery or a single service. Super Nails repeats its address, hours and phone number at the foot of each page, so any of them will do."
+    },
+    {
+      "type": "p",
+      "text": "Write these as text and not inside an image, so that phones can offer to call or open a map, and screen readers can read them. Then check that your Google Business Profile says the same. Two sets of hours are worse than none."
+    },
+    {
+      "type": "h",
+      "text": "Character comes after, and it still matters"
+    },
+    {
+      "type": "p",
+      "text": "None of this asks for a dull site. Hey Noodles, designed by Equal Parts Studio, gives every page its own bright colour and draws the phone menu icon as three wavy noodles. The order button is still easy to find."
+    },
+    {
+      "type": "h",
+      "text": "Five checks for your own site"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Open it on a phone, on mobile data, outside.",
+        "Find the price of your most popular item.",
+        "Find today’s hours, starting from a page other than the home page.",
+        "Press the main button and count the steps to a booking or an order.",
+        "Ask who can change a price, and how long it takes."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "If any of these is slow, fix it before you pay for a redesign. The repair may be small."
+    }
+  ],
+  "projects": [
+    "super-nails",
+    "hey-noodles",
+    "mutoumise"
+  ],
+  "facts": [
+    {
+      "claim": "84 priced services in nine groups; add-on designs and nail repair priced “up”; sheet laid out for US Letter; two entries show “add-on” in place of minutes",
+      "source": "https://supernails.ca/super-nails-price-list.html"
+    },
+    {
+      "claim": "Book in the header at phone width; opens Fresha",
+      "source": "https://supernails.ca/ at 390 px"
+    },
+    {
+      "claim": "Address, hours and phone in the footer of each page",
+      "source": "https://supernails.ca/, /services, /gallery, /about, /contact"
+    },
+    {
+      "claim": "Order Now leads to the locations; seven locations with an address and an order link each",
+      "source": "https://heynoodles.com/ and https://heynoodles.com/locations/"
+    },
+    {
+      "claim": "Designed by Equal Parts Studio; one colour per page; wavy menu icon",
+      "source": "https://heynoodles.com/ footer and pages"
+    },
+    {
+      "claim": "Shipping price, arrival dates and approximate US duty under Add to cart; ships from Canada",
+      "source": "https://mutoumise.com/product/cherry-wood-vase/ and https://mutoumise.com/faq/"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+/* =========================================================
+   Simple Mail — the plugin page.
+   ========================================================= */
+
+.ws-mail-top { padding-bottom: var(--section-y); }
+.ws-mail-note { margin-top: var(--space-6); max-width: var(--measure); color: var(--ink-2); }
+.ws-mail-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.ws-mail-top .ws-mail-shot { margin-top: var(--space-12); }
+
+.ws-mail-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-6); margin: var(--space-12) 0; }
+.ws-mail-list > div { padding: var(--space-6) 0 var(--space-8); border-top: 1px solid var(--ink); }
+.ws-mail-list dt, .ws-mail-steps h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
+.ws-mail-list dd, .ws-mail-steps p { margin: var(--space-3) 0 0; max-width: 36ch; color: var(--ink-2); }
+.ws-mail-figure { margin: var(--space-16) 0 0; }
+.ws-mail-figure figcaption { margin-top: var(--space-3); }
+
+.ws-mail-split { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-12) var(--space-24); }
+#setup-help p:not([class]) { max-width: 46ch; color: var(--on-night-2); }
+#setup-help p a { color: var(--on-night); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#setup-help .ws-lead { margin-top: var(--space-6); }
+#setup-help .ws-btn { margin: var(--space-8) 0 var(--space-6); }
+#setup-help .ws-btn:hover { color: var(--ink); }
+#setup-help .ws-btn::before { background: #fff; }
+.ws-mail-price { margin: var(--space-8) 0 var(--space-3); }
+.ws-mail-price strong { font-size: var(--text-h1); line-height: 1; letter-spacing: -0.045em; font-weight: 500; }
+.ws-mail-ticks { list-style: none; margin: var(--space-4) 0 var(--space-12); padding: 0; }
+.ws-mail-ticks li { padding: var(--space-4) 0; border-top: 1px solid rgba(255, 255, 255, .25); }
+.ws-mail-ticks + h3 + p { margin-top: var(--space-3); }
+
+.ws-mail-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); list-style: none; margin: var(--space-12) 0 0; padding: 0; counter-reset: step; }
+.ws-mail-steps li { counter-increment: step; padding-top: var(--space-4); border-top: 1px solid var(--ink); }
+.ws-mail-steps li::before { content: counter(step); display: block; margin-bottom: var(--space-6); font-size: var(--text-h2); line-height: 1; letter-spacing: -0.04em; font-weight: 500; color: var(--brand); }
+
+.ws-mail-faq details { border-top: 1px solid var(--line); }
+.ws-mail-faq details:last-child { border-bottom: 1px solid var(--line); }
+.ws-mail-faq summary { padding: var(--space-4) 0; font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; cursor: pointer; }
+.ws-mail-faq summary:hover { color: var(--brand); }
+.ws-mail-faq details p { padding-bottom: var(--space-6); max-width: 60ch; color: var(--ink-2); }
+.ws-mail-faq p a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .ws-mail-list, .ws-mail-steps { grid-template-columns: 1fr 1fr; }
+  .ws-mail-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .ws-mail-list, .ws-mail-steps { grid-template-columns: 1fr; }
+  .ws-mail-shot { aspect-ratio: 1; object-fit: cover; object-position: 27% 0; }
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "writing-about-health-data",
+  "title": "Writing about health data without playing doctor",
+  "category": "Apps",
+  "excerpt": "Five habits for the words in a health app, with ECG Insight as the worked example.",
+  "date": "2026-12-18",
+  "cover": "ecg-insight/cover.jpg",
+  "cover_alt": "An ECG trace in ECG Insight with two calipers and the time measured between them",
+  "body": [
+    {
+      "type": "p",
+      "text": "Show someone a chart of their own heart and they will want to know whether it is normal. An app that is not a medical device should not tell them. The wording around the chart has to be useful and still stop short. ECG Insight, our viewer for Apple Watch recordings, has that problem to deal with. These habits apply to any product that shows people figures about their bodies.",
+      "project": "ecg-insight"
+    },
+    {
+      "type": "h",
+      "text": "Name who said it"
+    },
+    {
+      "type": "p",
+      "text": "An Apple Watch attaches a label to each ECG, such as Sinus Rhythm. ECG Insight shows that label and adds none of its own. In the example on its website, the line underneath reads “Classification by the Apple Watch ECG app.”"
+    },
+    {
+      "type": "p",
+      "text": "Do the same with any result you did not produce. If a figure comes from a sensor, a lab or another company’s software, put the source next to it. A footnote three screens away does not count."
+    },
+    {
+      "type": "h",
+      "text": "Say what the product does not do"
+    },
+    {
+      "type": "p",
+      "text": "ECG Insight’s privacy page states that the app does not classify rhythms or detect abnormal beats. That sentence is more help than a general warning, because it tells the reader exactly which conclusion they cannot draw from silence. If the app shows nothing alarming, that means nothing about their health."
+    },
+    {
+      "type": "p",
+      "text": "Write your own version early. List what a worried person might assume your product checks, and then say which of those it leaves alone."
+    },
+    {
+      "type": "h",
+      "text": "Measure in plain sight"
+    },
+    {
+      "type": "image",
+      "file": "ecg-insight/02-calipers.jpg",
+      "alt": "Two calipers on an ECG trace in ECG Insight, reading 1,857 milliseconds and an average of 65 beats per minute",
+      "caption": "A measurement, with no verdict attached. App Store artwork."
+    },
+    {
+      "type": "p",
+      "text": "A measurement says what is there: 1,857 milliseconds between two marks, 65 beats per minute on average. A verdict says what it means. The first can be checked by anyone looking at the same trace. The second belongs to a clinician who knows the patient."
+    },
+    {
+      "type": "p",
+      "text": "Watch the small words. “Good”, “healthy” and “at risk” are verdicts, and so is a green tick. Colour a number red and you have given an opinion without writing a sentence."
+    },
+    {
+      "type": "h",
+      "text": "Explain the term, then hand over"
+    },
+    {
+      "type": "p",
+      "text": "People meet words like QT interval in a report and search for them that night. ECG Insight’s website has twelve short guides for that moment. Each explains one topic, shows a drawn example and ends with the same note: this is education, and questions about your own heart go to a clinician."
+    },
+    {
+      "type": "p",
+      "text": "Give people something to take with them as well. The app exports a PDF, so a conversation with a doctor can start from the recording and not from memory."
+    },
+    {
+      "type": "h",
+      "text": "Say what leaves the phone"
+    },
+    {
+      "type": "p",
+      "text": "Health data makes people careful, with reason. A useful privacy page answers three things: what stays on the device, what is sent, and what triggers the sending. In ECG Insight the waveform stays on the iPhone. If you ask for a written AI explanation, your question goes out with a text summary that has direct identifiers removed. If you never ask, no summary is sent."
+    },
+    {
+      "type": "h",
+      "text": "Check the rules before the design"
+    },
+    {
+      "type": "p",
+      "text": "Regulators such as the US Food and Drug Administration look at what software is intended to do, and software meant to diagnose can be treated as a medical device. Marketing copy is part of how that intention is judged. Apple has rules too: its review guidelines say medical apps should remind people to check with a doctor before making medical decisions, and they restrict the use of health data for advertising."
+    },
+    {
+      "type": "p",
+      "text": "None of this is legal advice. If your idea sits near the line, speak to a regulatory specialist before anyone draws a screen. It is far cheaper to change a sentence than a product."
+    }
+  ],
+  "projects": [
+    "ecg-insight"
+  ],
+  "facts": [
+    {
+      "claim": "“Classification by the Apple Watch ECG app.” appears beneath the Sinus Rhythm label",
+      "source": "https://ecginsight.app/ hero illustration"
+    },
+    {
+      "claim": "Does not classify rhythms or detect abnormal beats; waveforms stay on the device; AI summary only on request, with direct identifiers stripped",
+      "source": "https://ecginsight.app/privacy"
+    },
+    {
+      "claim": "Not a medical device, no diagnosis",
+      "source": "https://ecginsight.app/ medical disclaimer"
+    },
+    {
+      "claim": "1,857 ms, 65 bpm average in Measure mode",
+      "source": "https://apps.apple.com/ca/app/id6786980636 screenshots"
+    },
+    {
+      "claim": "Twelve guides, each with an illustration and the educational note; one covers QT and QTc",
+      "source": "https://ecginsight.app/learn"
+    },
+    {
+      "claim": "PDF export",
+      "source": "https://ecginsight.app/"
+    },
+    {
+      "claim": "FDA oversight of device software functions depends on intended use",
+      "source": "https://www.fda.gov/medical-devices/digital-health-center-excellence/device-software-functions-including-mobile-medical-applications"
+    },
+    {
+      "claim": "Labelling and advertising claims are evidence of intended use",
+      "source": "21 CFR 801.4, https://www.ecfr.gov/current/title-21/section-801.4"
+    },
+    {
+      "claim": "Guideline 1.4.1 (remind users to check with a doctor) and 5.1.3 (health data and advertising)",
+      "source": "https://developer.apple.com/app-store/review/guidelines/"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "slug": "hourly",
+  "title": "Hourly",
+  "url": "https://hourlylogs.com/",
+  "app_store": "https://apps.apple.com/app/id6804564122",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "app-development",
+    "web-development"
+  ],
+  "kind": "Time tracker for iPhone, iPad and web",
+  "excerpt": "Time tracking for freelancers who work alone: a timer on the Lock Screen, a week you can edit and a running count of unbilled hours.",
+  "color": "#1D7A4E",
+  "platform": [
+    "iOS and iPadOS 16.2",
+    "Live Activities",
+    "Home Screen widget",
+    "Next.js",
+    "PostgreSQL",
+    "Stripe",
+    "Sign in with Apple and Google"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "h",
+      "text": "Made for a team of one"
+    },
+    {
+      "type": "p",
+      "text": "There is nobody to approve a timesheet in Hourly, and no second seat to buy. It is for a freelancer who needs to know where the week went and which part of it still has to be invoiced. Work is filed by client, project and task, on the web or in the app, under one account."
+    },
+    {
+      "type": "image",
+      "file": "03-reports-ipad.jpg",
+      "alt": "Hourly’s Reports screen on iPad: 20 unbilled entries worth $3,724.90, a button to mark them billed, and a bar chart of hours by day",
+      "caption": "Reports on iPad with sample data. The dashboard is part of Premium. App Store artwork."
+    },
+    {
+      "type": "h",
+      "text": "A timer that lives on the Lock Screen"
+    },
+    {
+      "type": "p",
+      "text": "Start a timer and it stays visible on the Lock Screen and in the Dynamic Island, with the project, the client and the elapsed time. A Home Screen widget keeps the day’s total."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "01-lock-screen.jpg",
+          "alt": "An iPhone Lock Screen with Hourly’s timer for Website Redesign at 49 minutes 16 seconds, enlarged in the Dynamic Island and as a card",
+          "caption": "The running timer in the Dynamic Island and on the Lock Screen. App Store artwork."
+        },
+        {
+          "file": "02-stop-at.jpg",
+          "alt": "Hourly in dark mode with a timer at 9:53:45 and a sheet offering to stop it at 6:00 PM, saving 4 hours 55 minutes",
+          "caption": "Stop at, for a timer left running. App Store artwork."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Forgetting is part of the design"
+    },
+    {
+      "type": "p",
+      "text": "People forget timers. After eight hours, Hourly points out that one is still running and lets you end it at the time you really stopped. In the example above, 9:53 on the clock becomes 4 hours 55 minutes on the timesheet. Time that was never tracked can be added afterwards."
+    },
+    {
+      "type": "h",
+      "text": "Hours in, hours out"
+    },
+    {
+      "type": "p",
+      "text": "Hourly does not write invoices. It exports entries to CSV, marks them as billed and keeps count of the unbilled hours, on the free plan as well. Moving in works the same way: a CSV from Toggl, Clockify or Harvest is previewed before anything is saved."
+    },
+    {
+      "type": "p",
+      "text": "The privacy policy states that there is no analytics or advertising code in the app or on the site, and lists the companies that handle the data."
+    },
+    {
+      "type": "image",
+      "file": "04-website-dark.jpg",
+      "alt": "The hourlylogs.com home page in dark mode, headed Track every hour. Bill every client., above five app screens",
+      "caption": "The website in its dark theme."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Seller is Wesponsive Digital Inc.; first released 14 September 2026",
+      "source": "https://apps.apple.com/ca/app/id6804564122 (iTunes lookup API, id 6804564122); footer of https://hourlylogs.com/"
+    },
+    {
+      "claim": "No teams, approvals or seats; built for one person",
+      "source": "https://hourlylogs.com/ Why section"
+    },
+    {
+      "claim": "Organised by client, project and task; app syncs with the web app; one account",
+      "source": "https://apps.apple.com/ca/app/id6804564122 description and https://hourlylogs.com/"
+    },
+    {
+      "claim": "Runs on iPhone and iPad, iOS/iPadOS 16.2 or later",
+      "source": "https://apps.apple.com/ca/app/id6804564122 Compatibility"
+    },
+    {
+      "claim": "Live Activity shows timer, task and client on Lock Screen and Dynamic Island; widget shows today's total",
+      "source": "https://apps.apple.com/ca/app/id6804564122 description"
+    },
+    {
+      "claim": "Warning after 8 hours and Stop at an earlier time; example 9:53:45 saved as 4h 55m",
+      "source": "https://apps.apple.com/ca/app/id6804564122 screenshot 8"
+    },
+    {
+      "claim": "Time can be added afterwards",
+      "source": "https://apps.apple.com/ca/app/id6804564122 description"
+    },
+    {
+      "claim": "Does not send invoices; CSV export and billed tracking on every plan",
+      "source": "https://hourlylogs.com/ FAQ"
+    },
+    {
+      "claim": "Reports dashboard is Premium",
+      "source": "https://hourlylogs.com/pricing"
+    },
+    {
+      "claim": "Imports CSV from Toggl, Clockify or Harvest and shows what it adds before saving",
+      "source": "https://hourlylogs.com/support"
+    },
+    {
+      "claim": "No analytics, advertising or tracking code; processors are listed as complete",
+      "source": "https://hourlylogs.com/privacy"
+    },
+    {
+      "claim": "PostgreSQL database; Stripe for web payments; Google and Apple sign-in",
+      "source": "https://hourlylogs.com/privacy"
+    },
+    {
+      "claim": "Website is Next.js",
+      "source": "https://hourlylogs.com/ response headers x-nextjs-cache, x-nextjs-prerender"
+    },
+    {
+      "claim": "Website has a dark theme",
+      "source": "https://hourlylogs.com/ (prefers-color-scheme: dark, and the theme button)"
+    }
+  ]
+}

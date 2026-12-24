@@ -1,0 +1,150 @@
+{
+  "slug": "burpi",
+  "title": "Burpi",
+  "url": "https://getburpi.com/",
+  "app_store": "https://apps.apple.com/app/id6767946999",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "app-development",
+    "web-development"
+  ],
+  "kind": "iPhone, iPad and Apple Watch app",
+  "excerpt": "A baby tracker the whole family shares, with big buttons for the day and a dimmed screen for the 3 a.m. feed.",
+  "color": "#A8D8F8",
+  "platform": [
+    "iOS and iPadOS 17",
+    "watchOS 11",
+    "Live Activities",
+    "Home Screen widgets",
+    "Siri",
+    "Next.js",
+    "Payload CMS"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "The person using Burpi is often holding a baby. So the common entries sit in one bar at the bottom of the Daily screen: a tap starts a sleep, or a breastfeed on the suggested side, and a diaper takes two. Solid meals, growth, vaccines and milestones are kept in the same app."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "01-daily-morning.jpg",
+          "alt": "Burpi’s Daily screen in the morning, with totals for feeding, sleep, diapers and solids above large Feed, Diaper and Sleep buttons",
+          "caption": "The Daily screen at 9:41, with the quick-log bar enlarged. App Store artwork."
+        },
+        {
+          "file": "02-night-mode.jpg",
+          "alt": "The same Daily screen in Night Mode, amber on near black, with a feed timer card reading 9 minutes 10 seconds",
+          "caption": "The same screen in Night Mode, with a running feed timer. App Store artwork."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "The timer follows the parent"
+    },
+    {
+      "type": "p",
+      "text": "A feed can outlast the phone’s screen timeout. The running timer therefore stays on the Lock Screen and in the Dynamic Island, and the Apple Watch app has the same three controls: switch side, pause, save. Siri and Control Center can start and stop it too. If the connection drops, logging carries on and syncs later."
+    },
+    {
+      "type": "image",
+      "file": "04-lock-screen-watch.jpg",
+      "alt": "A Burpi feed timer shown twice, as a Lock Screen card and on an Apple Watch, each with Switch side, Pause and Save",
+      "caption": "One feed timer on the Lock Screen and on Apple Watch, from getburpi.com."
+    },
+    {
+      "type": "h",
+      "text": "You can see who logged it"
+    },
+    {
+      "type": "p",
+      "text": "Parents can invite a partner, grandparent or nanny to add entries, or only to view them. When someone else logs a nap, their name appears beside it. The same record feeds the sleep charts, the WHO growth curves and a PDF to take to the doctor."
+    },
+    {
+      "type": "image",
+      "file": "03-inside-the-app.jpg",
+      "alt": "Four Burpi screens: a timeline with entries by Dad and Grandma, a week of sleep, a WHO weight chart and a milestone checklist",
+      "caption": "Timeline, sleep, growth and milestones, shown with a sample baby."
+    },
+    {
+      "type": "h",
+      "text": "Dinner is on the website too"
+    },
+    {
+      "type": "p",
+      "text": "When solids begin, Burpi has more than 500 recipes sorted by age. Anyone can read them on the website without the app; inside the app, a recipe can go straight into that day’s diary. The site runs on Next.js and Payload CMS, in English and Simplified Chinese. The app speaks seven languages."
+    },
+    {
+      "type": "image",
+      "file": "05-recipes.jpg",
+      "alt": "The Baby food recipes page on getburpi.com, with age filters and four recipe cards for babies of 6 to 8 months",
+      "caption": "The public recipe library, filtered by age."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Seller is Wesponsive Digital Inc.; first released 12 June 2026",
+      "source": "https://apps.apple.com/ca/app/id6767946999 (iTunes lookup API, id 6767946999)"
+    },
+    {
+      "claim": "Runs on iOS 17, iPadOS 17 and watchOS 11 or later",
+      "source": "https://getburpi.com/ FAQ and https://apps.apple.com/ca/app/id6767946999"
+    },
+    {
+      "claim": "One tap starts a breastfeed on the suggested side or a sleep; a diaper is one more tap",
+      "source": "https://apps.apple.com/ca/app/id6767946999 description"
+    },
+    {
+      "claim": "Night Mode dims the app by itself at night",
+      "source": "https://apps.apple.com/ca/app/id6767946999 description and screenshot 3"
+    },
+    {
+      "claim": "Timer shows as a Live Activity on the Lock Screen and in the Dynamic Island; Siri and Control Center start and stop timers",
+      "source": "https://apps.apple.com/ca/app/id6767946999 description"
+    },
+    {
+      "claim": "Watch app can switch sides, pause or save a feed",
+      "source": "https://getburpi.com/ Lock Screen & Apple Watch section"
+    },
+    {
+      "claim": "Logging works offline and syncs when back online",
+      "source": "https://getburpi.com/ FAQ"
+    },
+    {
+      "claim": "Caregiver can add logs, Viewer can only view; entries by others show their name",
+      "source": "https://getburpi.com/ FAQ and https://apps.apple.com/ca/app/id6767946999"
+    },
+    {
+      "claim": "Sleep charts, WHO growth charts with percentiles, doctor visit pack PDF",
+      "source": "https://apps.apple.com/ca/app/id6767946999 description"
+    },
+    {
+      "claim": "More than 500 recipes by age; recipe pages list 125, 130, 125 and 164 by age group; free to read",
+      "source": "https://getburpi.com/recipes and https://apps.apple.com/ca/app/id6767946999"
+    },
+    {
+      "claim": "A recipe can be logged straight to today's diary",
+      "source": "https://apps.apple.com/ca/app/id6767946999 description"
+    },
+    {
+      "claim": "Website is Next.js with Payload CMS",
+      "source": "https://getburpi.com/ response header x-powered-by: Next.js, Payload"
+    },
+    {
+      "claim": "Website in English and Simplified Chinese",
+      "source": "https://getburpi.com/sitemap.xml (hreflang en, zh-Hans)"
+    },
+    {
+      "claim": "App languages: English, French, Japanese, Korean, Simplified Chinese, Spanish, Traditional Chinese",
+      "source": "https://apps.apple.com/ca/app/id6767946999 Languages"
+    },
+    {
+      "claim": "Growth, vaccine schedule and milestones are in the app",
+      "source": "https://getburpi.com/ features"
+    }
+  ]
+}

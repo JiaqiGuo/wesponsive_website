@@ -1,0 +1,142 @@
+{
+  "slug": "hey-noodles",
+  "title": "Hey Noodles",
+  "url": "https://heynoodles.com/",
+  "app_store": "",
+  "client": "Hey Noodles",
+  "year": "",
+  "services": [
+    "web-development"
+  ],
+  "kind": "Restaurant group website",
+  "excerpt": "A loud, full-colour WordPress site for a Chongqing noodle group with seven locations around Toronto.",
+  "color": "#FFE400",
+  "platform": [
+    "WordPress",
+    "Custom theme"
+  ],
+  "credits": [
+    "Design: Equal Parts Studio"
+  ],
+  "body": [
+    {
+      "type": "image",
+      "file": "01-home.jpg",
+      "alt": "Hey Noodles home page, with bowls of noodles on a bright red background, a yellow scrolling headline and two black buttons",
+      "caption": "The home page. The line across the top keeps scrolling."
+    },
+    {
+      "type": "p",
+      "text": "Xiǎo miàn is the spicy street noodle of Chongqing. Hey Noodles serves it at seven restaurants in and around Toronto, and its site is as loud as the food. Equal Parts Studio designed it. We built the whole site, on WordPress with a custom theme."
+    },
+    {
+      "type": "h",
+      "text": "Each page picks a colour"
+    },
+    {
+      "type": "p",
+      "text": "Home is red, the menu is yellow, locations are green, the story page is blue and contact is orange. The food and drinks are photographed on that same colour, so the picture and the page become one surface. Headlines run past in endless strips, and the loading screen promises “spicy noods coming right up”."
+    },
+    {
+      "type": "h",
+      "text": "The name will not sit still"
+    },
+    {
+      "type": "p",
+      "text": "Halfway down the home page, small black Hey Noodles labels sit scattered around a bowl of pork belly noodles. Click one and it vanishes, then turns up somewhere else in the section. A few lines of JavaScript pick the new spot at random."
+    },
+    {
+      "type": "image",
+      "file": "02-tiles.jpg",
+      "alt": "Yellow home page section asking why the noodles are special, with black Hey Noodles labels scattered around a bowl photographed on blue",
+      "caption": "The labels move when clicked."
+    },
+    {
+      "type": "h",
+      "text": "A phone menu made of noodles"
+    },
+    {
+      "type": "p",
+      "text": "On a phone the usual three-line menu icon is drawn as three wavy noodles. Open the menu and one is left."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "04-phone-menu.jpg",
+          "alt": "Hey Noodles menu page on a phone, with side dishes on yellow and a menu icon of three wavy red lines",
+          "caption": "Three noodles: menu closed."
+        },
+        {
+          "file": "05-phone-nav.jpg",
+          "alt": "Open phone navigation on solid red, listing Home, Menu, Locations, About and Contact, with one wavy line in the corner",
+          "caption": "One noodle: menu open."
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Seven kitchens, seven order links"
+    },
+    {
+      "type": "p",
+      "text": "The full menu is printed in Chinese and English, from the choice of protein to the level of numbing pepper. Ordering depends on the restaurant, so the Order Now button on the menu page leads to the list of locations. Each of the seven has its own address and its own order link."
+    },
+    {
+      "type": "image",
+      "file": "03-menu-board.jpg",
+      "alt": "Bilingual Hey Noodles menu in Chinese and English, with numbered steps for choosing protein, noodle type and seasoning",
+      "caption": "The bilingual menu, starting with build-your-own xiǎo miàn."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Chongqing street food; xiǎo miàn is the signature dish",
+      "source": "https://heynoodles.com/ and https://heynoodles.com/about/"
+    },
+    {
+      "claim": "Site designed by Equal Parts Studio",
+      "source": "Footer credit on https://heynoodles.com/"
+    },
+    {
+      "claim": "WordPress",
+      "source": "Generator meta tag and /wp-json/ on https://heynoodles.com/"
+    },
+    {
+      "claim": "Custom theme (folder Madhouse)",
+      "source": "https://heynoodles.com/wp-content/themes/Madhouse/style.css"
+    },
+    {
+      "claim": "One hero colour per page: red, yellow, green, blue, orange",
+      "source": "https://heynoodles.com/, /menu/, /locations/, /about/, /contact/"
+    },
+    {
+      "claim": "Loading screen text",
+      "source": "HTML of https://heynoodles.com/"
+    },
+    {
+      "claim": "Clicked labels are removed and re-created at a random position",
+      "source": "Click handler for .cloud in https://heynoodles.com/wp-content/themes/Madhouse/js-dist/main.js"
+    },
+    {
+      "claim": "Phone menu icon is three waves, one when open",
+      "source": "https://heynoodles.com/menu/ at 390px wide"
+    },
+    {
+      "claim": "Chinese and English menu",
+      "source": "https://heynoodles.com/menu/"
+    },
+    {
+      "claim": "Order Now on the menu page links to /locations",
+      "source": "HTML of https://heynoodles.com/menu/"
+    },
+    {
+      "claim": "Seven locations, each with an address and an order link",
+      "source": "https://heynoodles.com/locations/"
+    },
+    {
+      "claim": "We built the whole site",
+      "source": "Confirmed by the owner on 2026-12-23. The theme header names Madhouse Advertising Inc. as author"
+    }
+  ]
+}

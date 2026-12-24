@@ -1,0 +1,116 @@
+{
+  "slug": "magzera",
+  "title": "Magzera",
+  "url": "https://magzera.com/",
+  "app_store": "",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "web-development"
+  ],
+  "kind": "PDF flipbook publishing platform",
+  "excerpt": "Upload a PDF and get a link to a flipbook whose pages bend, turn and cast a shadow as you drag them.",
+  "color": "#DCE5F0",
+  "platform": [
+    "Next.js",
+    "Three.js page-turn shader",
+    "Pages served as WebP tiles at several resolutions",
+    "Stripe billing"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "Take hold of the outer edge of a page and pull. It bends away from the spine, darkens as it lifts and shows what is printed on the other side. Stop halfway and it waits for your hand. The rest of Magzera exists to get an ordinary PDF to that point."
+    },
+    {
+      "type": "h",
+      "text": "Paper, computed frame by frame"
+    },
+    {
+      "type": "p",
+      "text": "The turn is drawn on the graphics chip. A custom Three.js shader works out the curl, the rotation and the shadow for every frame, so the page follows the pointer. The home page carries the real viewer, loaded with a 122-page magazine."
+    },
+    {
+      "type": "image",
+      "file": "01-page-turn.jpg",
+      "alt": "Magzera’s full-screen viewer with a magazine page near the end of its turn, uncovering a photograph of a timber house in the snow",
+      "caption": "A page held near the end of its turn, in the demo on Magzera’s home page."
+    },
+    {
+      "type": "h",
+      "text": "What happens to the PDF"
+    },
+    {
+      "type": "p",
+      "text": "The upload is turned into images at 200 DPI, then cut into WebP tiles at several sizes. Magzera’s help page gives about 90 seconds for a 200-page magazine, from upload to delivery network. The limit is 200 MB per file. Pages become still pictures, so forms and video inside a PDF are flattened."
+    },
+    {
+      "type": "image",
+      "file": "02-all-pages.jpg",
+      "alt": "The All pages view in Magzera, a grid of numbered magazine page thumbnails on a dark navy background",
+      "caption": "The page grid, for jumping straight to a page."
+    },
+    {
+      "type": "h",
+      "text": "One link, or one line of HTML"
+    },
+    {
+      "type": "p",
+      "text": "Each flipbook gets its own address, which search engines can index, and an iframe snippet for use on another site. The embedded copy is kept out of search, which leaves one address to be found. A free plan covers three flipbooks of up to 50 pages each."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "03-phone-home.jpg",
+          "alt": "Magzera’s home page on a phone, with the headline above the start of the demo viewer",
+          "caption": "The home page on a phone."
+        },
+        {
+          "file": "04-phone-viewer.jpg",
+          "alt": "The full-screen viewer on a phone showing a magazine cover, with page count and controls in a panel below",
+          "caption": "Full screen, with the controls along the bottom."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Page turn: custom Three.js shader, vertex curl, rotation and shadow computed per frame on the GPU",
+      "source": "https://magzera.com/about"
+    },
+    {
+      "claim": "The demo on the home page is the actual viewer, 122 pages; dragging and holding a page was tested",
+      "source": "https://magzera.com/"
+    },
+    {
+      "claim": "Rasterized at 200 DPI by default; 200 MB per PDF; a 200-page magazine takes about 90 seconds",
+      "source": "https://magzera.com/help"
+    },
+    {
+      "claim": "WebP tiles at multiple resolutions, served through a CDN",
+      "source": "https://magzera.com/about"
+    },
+    {
+      "claim": "Form fields, embedded video and overlays are flattened",
+      "source": "https://magzera.com/help"
+    },
+    {
+      "claim": "Flipbook pages are indexable, the embed variant is no-indexed; iframe snippet",
+      "source": "https://magzera.com/help"
+    },
+    {
+      "claim": "Free plan: 3 flipbooks, up to 50 pages per PDF",
+      "source": "https://magzera.com/pricing"
+    },
+    {
+      "claim": "Next.js",
+      "source": "x-nextjs-cache response header on https://magzera.com/"
+    },
+    {
+      "claim": "Stripe processes payments",
+      "source": "https://magzera.com/security"
+    }
+  ]
+}

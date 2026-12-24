@@ -1,0 +1,116 @@
+{
+  "slug": "page-flip-pdf-viewer",
+  "title": "What a page-flip PDF viewer has to get right",
+  "category": "Websites",
+  "excerpt": "The turning page gets the attention. Sharp text, phones, search and a way out for people who cannot drag matter more.",
+  "date": "2026-12-09",
+  "cover": "magzera/01-page-turn.jpg",
+  "cover_alt": "A magazine page held near the end of its turn in Magzera’s viewer",
+  "body": [
+    {
+      "type": "p",
+      "text": "A catalogue laid out in spreads loses something when it becomes a long scroll of single pages. A page-flip viewer puts the spreads back. We built Magzera, which does this for PDFs you upload, and the turning page is the part everyone tries first. It is a poor way to choose a viewer, though. These are the things to test before your brochure goes into one.",
+      "project": "magzera"
+    },
+    {
+      "type": "h",
+      "text": "Can you read the small print"
+    },
+    {
+      "type": "p",
+      "text": "Most flipbook viewers show pictures of pages, so sharpness depends on how large those pictures are. Magzera renders each page at 200 dots per inch, which makes a US Letter page 1,700 by 2,200 pixels. That is a lot to send to a phone showing the whole page three inches wide, so the pictures are stored as small tiles at several sizes. A viewer built this way can fetch the size it needs and leave the rest."
+    },
+    {
+      "type": "p",
+      "text": "Test it with your own file. Open the page with the smallest type, zoom in and read a full paragraph. Then do it again on a phone, on mobile data."
+    },
+    {
+      "type": "h",
+      "text": "Is there another way to turn the page"
+    },
+    {
+      "type": "p",
+      "text": "Dragging a corner is pleasant with a mouse or a thumb. For someone with a tremor, or someone using a keyboard, it may be impossible. The current web accessibility guidelines, WCAG 2.2, ask that, with few exceptions, anything done by dragging can also be done without it."
+    },
+    {
+      "type": "p",
+      "text": "Look for plain next and previous buttons and a way to jump to a page by number. In Magzera’s viewer these sit beside the page and in the bar below it, along with a grid of all the pages. The grid earns its place in a long document: nobody wants to turn sixty pages to reach the price table."
+    },
+    {
+      "type": "image",
+      "file": "magzera/02-all-pages.jpg",
+      "alt": "A grid of numbered magazine page thumbnails on dark navy in Magzera’s All pages view",
+      "caption": "All 122 pages of the demo magazine, one tap away."
+    },
+    {
+      "type": "h",
+      "text": "What gets lost on the way"
+    },
+    {
+      "type": "p",
+      "text": "Turning a page into a picture has a cost. Magzera’s help page is direct about it: form fields, embedded video and interactive overlays are flattened. A fillable order form becomes a photograph of an order form."
+    },
+    {
+      "type": "p",
+      "text": "Pictures of text are also silent to a screen reader unless the words are supplied some other way. Whatever viewer you choose, keep the original PDF available beside it, and put the facts people need, such as prices, dates and phone numbers, on an ordinary web page too."
+    },
+    {
+      "type": "h",
+      "text": "Which address does Google find"
+    },
+    {
+      "type": "p",
+      "text": "A flipbook often exists twice: once on its own page, and once embedded in your site. If both can be indexed, they compete. Magzera lets search engines index the flipbook’s own page and marks the embedded version as not for indexing. Ask any supplier how they handle this, and what happens to your links if you stop paying."
+    },
+    {
+      "type": "h",
+      "text": "When a flipbook is the wrong choice"
+    },
+    {
+      "type": "p",
+      "text": "Use one for things people browse: a magazine, a lookbook, a property brochure. Choose something else in these cases:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A form belongs on a web page, where it can be filled in and sent.",
+        "A manual should be searchable text, because people arrive with one question.",
+        "A price list that changes monthly is easier to keep right as a page you can edit.",
+        "A two-page flyer has nothing to flip. Link to the PDF."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "A good test is to ask whether anyone would leaf through the printed version. If they would, the turning page has a job to do. If they would go straight to the index, give them a page with a search box."
+    }
+  ],
+  "projects": [
+    "magzera"
+  ],
+  "facts": [
+    {
+      "claim": "Magzera rasterizes at 200 DPI; form fields, video and overlays are flattened; flipbook page indexable, embed no-indexed",
+      "source": "https://magzera.com/help"
+    },
+    {
+      "claim": "WebP tiles at multiple resolutions",
+      "source": "https://magzera.com/about"
+    },
+    {
+      "claim": "US Letter at 200 DPI is 1,700 by 2,200 pixels",
+      "source": "Arithmetic: 8.5 x 200, 11 x 200"
+    },
+    {
+      "claim": "Viewer has previous and next buttons, a page counter that jumps to a page, a page grid and zoom; demo has 122 pages",
+      "source": "https://magzera.com/ (button labels in the demo viewer)"
+    },
+    {
+      "claim": "WCAG 2.2 success criterion 2.5.7, Dragging Movements",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+    },
+    {
+      "claim": "Images of text need a text alternative for screen readers",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+    }
+  ]
+}

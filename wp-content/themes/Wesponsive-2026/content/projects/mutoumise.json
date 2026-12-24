@@ -1,0 +1,126 @@
+{
+  "slug": "mutoumise",
+  "title": "mutoumise",
+  "url": "https://mutoumise.com/",
+  "app_store": "",
+  "client": "Wesponsive product",
+  "year": "",
+  "services": [
+    "web-development"
+  ],
+  "kind": "Online shop for solid wood",
+  "excerpt": "A WooCommerce shop with eleven solid wood objects and a slider that suggests how walnut, beech and cherry may change over five years.",
+  "color": "#563822",
+  "platform": [
+    "WordPress",
+    "WooCommerce",
+    "Custom theme",
+    "Stripe payments"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "Eleven objects make up the whole catalogue. Among them are vases, trays, shoe horns, a cat-shaped brush and one hanging seagull. All are solid wood, and the shop page ends by telling you that you have seen everything. We built the store as a custom WooCommerce theme, coloured like paper, ink and walnut."
+    },
+    {
+      "type": "image",
+      "file": "01-home.jpg",
+      "alt": "mutoumise home page with the headline Objects of quiet wood, for slow rooms beside a photograph of a wall-hung wooden vase",
+      "caption": "The home page."
+    },
+    {
+      "type": "h",
+      "text": "Drag five years across a plank"
+    },
+    {
+      "type": "p",
+      "text": "Bare wood changes colour. Walnut lightens, beech turns to honey, cherry goes red-brown. Product pages for these woods carry a slider that runs from new to five years, with a strip of the original tone left on one side to compare. It follows the product: the shoe horn shows walnut and beech, the vase shows cherry. The seagull is painted pine, so its page has no slider. The shop labels the effect an impression made from its own photographs."
+    },
+    {
+      "type": "image",
+      "file": "02-with-time.jpg",
+      "alt": "A product page section titled It is not finished yet, with strips of black walnut and beech and a slider set to five years",
+      "caption": "The slider at five years. The section on the left of each strip is new wood."
+    },
+    {
+      "type": "h",
+      "text": "Choosing by material"
+    },
+    {
+      "type": "p",
+      "text": "On the home page, moving down the list of four woods changes the photograph beside it to an object made from that wood. The same grain samples return as option buttons on product pages."
+    },
+    {
+      "type": "image",
+      "file": "03-four-woods.jpg",
+      "alt": "The Four woods section with samples of black walnut, cherry, beech and sandalwood, and a photograph of a cat-shaped sandalwood brush",
+      "caption": "Sandalwood selected, with the brush made from it."
+    },
+    {
+      "type": "h",
+      "text": "The full cost, next to the button"
+    },
+    {
+      "type": "p",
+      "text": "Delivery and duty are stated under Add to cart. Each product page gives the shipping price, the estimated arrival dates for Canada and the United States, and the approximate US import duty on that piece in dollars. American buyers pay that duty at checkout, along with the order."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "04-phone-shop.jpg",
+          "alt": "The shop page on a phone with category filters and a staggered two-column grid of wooden objects",
+          "caption": "All objects, on a phone."
+        },
+        {
+          "file": "05-phone-product.jpg",
+          "alt": "A shoe horn product page on a phone with wood options, Add to cart, and lines for shipping, duty and delivery dates",
+          "caption": "Wood options, then shipping, duty and dates."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Eleven products; the shop page closes with a line saying that is all of them",
+      "source": "https://mutoumise.com/shop/"
+    },
+    {
+      "claim": "WooCommerce with a theme folder named mutoumise; the theme describes a paper ground, ink and walnut accents",
+      "source": "https://mutoumise.com/wp-content/themes/mutoumise/style.css"
+    },
+    {
+      "claim": "WordPress",
+      "source": "wp-json Link header on https://mutoumise.com/"
+    },
+    {
+      "claim": "Ageing slider from new to five years, walnut and beech, labelled an impression from the shop's own photographs",
+      "source": "https://mutoumise.com/product/wooden-shoe-horn-magnetic/"
+    },
+    {
+      "claim": "Cherry deepens to red-brown",
+      "source": "https://mutoumise.com/product/cherry-wood-vase/"
+    },
+    {
+      "claim": "The seagull is painted pine and its page has no slider",
+      "source": "https://mutoumise.com/product/wooden-seagull/"
+    },
+    {
+      "claim": "The wood under the pointer picks the photograph",
+      "source": "https://mutoumise.com/wp-content/themes/mutoumise/assets/js/motion.js"
+    },
+    {
+      "claim": "Shipping price, arrival estimate and approximate US duty per piece on the product page",
+      "source": "https://mutoumise.com/product/cherry-wood-vase/"
+    },
+    {
+      "claim": "US duty is collected at checkout; Stripe processes payments",
+      "source": "https://mutoumise.com/faq/"
+    },
+    {
+      "claim": "Every piece is solid wood",
+      "source": "https://mutoumise.com/faq/ Which woods do you use"
+    }
+  ]
+}

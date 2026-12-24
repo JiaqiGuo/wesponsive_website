@@ -1,73 +1,110 @@
 <?php
 /**
  * Template Name: Services Page
- * Services — PageHeader + detailed 3-up with checklists + CTA
+ * Services — a sticky index, then one full-bleed chapter per service
+ * (anchored by slug), how a project runs, contact.
  *
  * @package Wesponsive
  */
 
 get_header();
 
-$services = array(
+$services = wesponsive_services();
+
+// Each service has its own surface; the composition follows from the class (pages.css).
+$tones = array( 'web' => 'light', 'app' => 'cobalt', 'host' => 'night' );
+
+$steps = array(
+	array( __( 'Plan', 'wesponsive' ),          __( 'We learn your business and agree on scope and timeline.', 'wesponsive' ) ),
+	array( __( 'Design', 'wesponsive' ),        __( 'We design the screens and agree on them with you before building.', 'wesponsive' ) ),
+	array( __( 'Build', 'wesponsive' ),         __( 'An agile process in short cycles you can follow.', 'wesponsive' ) ),
+	array( __( 'Launch & host', 'wesponsive' ), __( 'We put it live and keep it running, with support around the clock.', 'wesponsive' ) ),
+);
+
+get_template_part(
+	'template-parts/pagehead',
+	null,
 	array(
-		'icon'   => 'monitor',
-		'title'  => 'Web Development',
-		'body'   => 'Custom websites built with modern technologies. Responsive, fast, and optimized for search engines.',
-		'points' => array( 'Responsive design', 'SEO optimization', 'CMS integration' ),
-	),
-	array(
-		'icon'   => 'smartphone',
-		'title'  => 'App Development',
-		'body'   => 'Native and cross-platform mobile applications that deliver exceptional user experiences.',
-		'points' => array( 'iOS & Android', 'React Native', 'App Store deployment' ),
-	),
-	array(
-		'icon'   => 'server',
-		'title'  => 'Web Hosting',
-		'body'   => 'Reliable, secure hosting solutions with 99.9% uptime guarantee and 24/7 support.',
-		'points' => array( '99.9% uptime SLA', 'Daily backups', '24/7 monitoring' ),
-	),
+		'title'  => __( 'Websites, apps and hosting.', 'wesponsive' ),
+		'lead'   => __( 'We handle the full digital stack, so you can focus on running your business.', 'wesponsive' ),
+		'crumbs' => array( array( __( 'Services', 'wesponsive' ), '' ) ),
+		'chrome' => 'ring',
+		'seed'   => 2,
+	)
 );
 ?>
 
-<section class="ws-pagehead">
-	<div class="ws-pagehead__bg" aria-hidden="true"></div>
-	<div class="ws-pagehead__inner">
-		<span class="ws-pill"><?php esc_html_e( 'Services', 'wesponsive' ); ?></span>
-		<h1><?php esc_html_e( 'Everything You Need to Grow Online', 'wesponsive' ); ?></h1>
-		<p><?php esc_html_e( 'From stunning websites to powerful mobile apps and reliable hosting — we handle the full digital stack so you can focus on your business.', 'wesponsive' ); ?></p>
-	</div>
-</section>
-
-<section class="ws-services">
-	<div class="ws-services__grid ws-reveal-group">
-		<?php foreach ( $services as $s ) : ?>
-			<article class="ws-card">
-				<div class="ws-card__chip"><?php echo wesponsive_icon( $s['icon'], 28 ); ?></div>
-				<h3><?php echo esc_html( $s['title'] ); ?></h3>
-				<p><?php echo esc_html( $s['body'] ); ?></p>
-				<ul class="ws-svc__list">
-					<?php foreach ( $s['points'] as $p ) : ?>
-						<li><?php echo wesponsive_icon( 'shield', 14 ); ?><?php echo esc_html( $p ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</article>
+<?php // The wrapper ends the sticky index with the last chapter. ?>
+<div>
+<nav class="ws-subnav" aria-label="<?php esc_attr_e( 'Services on this page', 'wesponsive' ); ?>">
+	<ul class="ws-wrap ws-subnav__list">
+		<?php foreach ( $services as $service ) : ?>
+			<li><a href="#<?php echo esc_attr( $service['slug'] ); ?>"><?php echo esc_html( $service['title'] ); ?></a></li>
 		<?php endforeach; ?>
-	</div>
-</section>
+	</ul>
+</nav>
 
-<section class="ws-cta" id="cta">
-	<div class="ws-cta__inner ws-reveal">
-		<h2><?php esc_html_e( 'Ready to Start Your Project?', 'wesponsive' ); ?></h2>
-		<p><?php esc_html_e( "Let's discuss how we can help you achieve your digital goals. Get in touch with us today.", 'wesponsive' ); ?></p>
-		<div class="ws-cta__row">
-			<a href="mailto:info@wesponsive.com" class="ws-btn ws-btn--hero"><?php esc_html_e( 'Contact Us', 'wesponsive' ); ?></a>
-			<a href="tel:4168288060" class="ws-btn ws-btn--outline">
-				<?php echo wesponsive_icon( 'phone', 18 ); ?>
-				<?php esc_html_e( 'Call Now', 'wesponsive' ); ?>
-			</a>
+<?php foreach ( $services as $service ) : ?>
+<section id="<?php echo esc_attr( $service['slug'] ); ?>" class="ws-sv ws-sv--<?php echo esc_attr( $service['type'] ); ?><?php echo 'host' === $service['type'] ? ' ws-night' : ''; ?>" aria-labelledby="<?php echo esc_attr( $service['slug'] . '-title' ); ?>">
+	<div class="ws-wrap ws-sv__grid">
+		<h2 id="<?php echo esc_attr( $service['slug'] . '-title' ); ?>" class="ws-sv__title" data-reveal="lines"><?php echo esc_html( $service['title'] ); ?></h2>
+		<div class="ws-media ws-sv__media"><canvas data-chrome="<?php echo esc_attr( $service['type'] ); ?>" data-tone="<?php echo esc_attr( $tones[ $service['type'] ] ); ?>" aria-hidden="true"></canvas></div>
+		<p class="ws-sv__body" data-reveal="rise"><?php echo esc_html( $service['body'] ); ?></p>
+		<ul class="ws-sv__points" data-stagger>
+			<?php foreach ( $service['points'] as $point ) : ?>
+				<li data-reveal="rise"><?php echo esc_html( $point ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+		<a class="ws-btn <?php echo 'app' === $service['type'] ? 'ws-btn--light' : 'ws-btn--primary'; ?> ws-sv__go" href="<?php echo esc_url( add_query_arg( 'service', $service['slug'], home_url( '/contact/' ) ) . '#quote' ); ?>">
+			<?php esc_html_e( 'Discuss your project', 'wesponsive' ); ?><span class="screen-reader-text"> <?php
+				/* translators: %s: service name. */
+				echo esc_html( sprintf( __( '(%s)', 'wesponsive' ), $service['title'] ) );
+			?></span>
+			<?php echo wesponsive_icon( 'arrow', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</a>
+	</div>
+	<?php
+	$ws_projects = wesponsive_work_of_service( $service['slug'] );
+	if ( $ws_projects ) :
+		?>
+		<div class="ws-wrap ws-sv__work">
+			<h3 class="ws-h3"><?php esc_html_e( 'Projects', 'wesponsive' ); ?></h3>
+			<ul>
+				<?php foreach ( $ws_projects as $ws_project ) : ?>
+					<li><a href="<?php echo esc_url( get_permalink( $ws_project ) ); ?>"><?php echo esc_html( get_the_title( $ws_project ) ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
+	<?php endif; ?>
+</section>
+<?php endforeach; ?>
+</div>
+
+<section class="ws-track" aria-labelledby="process-title">
+	<div class="ws-wrap">
+		<h2 id="process-title" class="ws-h2"><?php esc_html_e( 'How a project runs', 'wesponsive' ); ?></h2>
+		<ol class="ws-track__list" data-stagger>
+			<?php foreach ( $steps as $step ) : ?>
+				<li data-reveal="rise">
+					<?php echo wesponsive_star(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
+					<h3 class="ws-h3"><?php echo esc_html( $step[0] ); ?></h3>
+					<p><?php echo esc_html( $step[1] ); ?></p>
+				</li>
+			<?php endforeach; ?>
+		</ol>
 	</div>
 </section>
 
-<?php get_footer();
+<?php
+get_template_part(
+	'template-parts/cta',
+	null,
+	array(
+		'title' => __( 'Ready to start your project?', 'wesponsive' ),
+	)
+);
+
+// Marks the current chapter in the sticky index.
+wp_enqueue_script( 'wesponsive-services', get_template_directory_uri() . '/assets/js/services.js', array(), filemtime( get_template_directory() . '/assets/js/services.js' ), true );
+
+get_footer();

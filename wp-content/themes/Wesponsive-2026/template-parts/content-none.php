@@ -1,51 +1,30 @@
 <?php
 /**
- * Template part for displaying a message that posts cannot be found
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ * Empty state for listings and search (the template owns the page head).
+ * The chrome ring is the zero.
  *
  * @package Wesponsive
  */
 
 ?>
-
-<section class="no-results not-found">
-	<header class="page-header">
-		<h1 class="page-title"><?php esc_html_e( 'Nothing Found', 'wesponsive' ); ?></h1>
-	</header><!-- .page-header -->
-
-	<div class="page-content">
-		<?php
-		if ( is_home() && current_user_can( 'publish_posts' ) ) :
-
-			printf(
-				'<p>' . wp_kses(
-					/* translators: 1: link to WP admin new post page. */
-					__( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'wesponsive' ),
-					array(
-						'a' => array(
-							'href' => array(),
-						),
-					)
-				) . '</p>',
-				esc_url( admin_url( 'post-new.php' ) )
-			);
-
-		elseif ( is_search() ) :
-			?>
-
-			<p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'wesponsive' ); ?></p>
-			<?php
-			get_search_form();
-
-		else :
-			?>
-
-			<p><?php esc_html_e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'wesponsive' ); ?></p>
-			<?php
-			get_search_form();
-
-		endif;
-		?>
-	</div><!-- .page-content -->
-</section><!-- .no-results -->
+<div class="ws-empty">
+	<div class="ws-media ws-empty__media" data-reveal="wipe"><canvas data-chrome="ring" aria-hidden="true"></canvas></div>
+	<div class="ws-empty__copy">
+		<?php if ( is_search() ) : ?>
+			<h2 class="ws-h2"><?php esc_html_e( 'Nothing here by that name.', 'wesponsive' ); ?></h2>
+			<p class="ws-lead"><?php esc_html_e( 'Check the spelling or try a broader word.', 'wesponsive' ); ?></p>
+		<?php else : ?>
+			<h2 class="ws-h2"><?php esc_html_e( 'No insights yet.', 'wesponsive' ); ?></h2>
+			<p class="ws-lead"><?php esc_html_e( 'New articles will appear here when they are published.', 'wesponsive' ); ?></p>
+		<?php endif; ?>
+		<p class="ws-actions">
+			<?php if ( ! is_search() && current_user_can( 'publish_posts' ) ) : ?>
+				<a class="ws-link" href="<?php echo esc_url( admin_url( 'post-new.php' ) ); ?>"><?php esc_html_e( 'Write the first post', 'wesponsive' ); ?> <?php echo wesponsive_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+			<?php endif; ?>
+			<?php if ( is_search() ) : ?>
+				<a class="ws-link" href="<?php echo esc_url( wesponsive_insights_url() ); ?>"><?php esc_html_e( 'All insights', 'wesponsive' ); ?> <?php echo wesponsive_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+			<?php endif; ?>
+			<a class="ws-link" href="<?php echo esc_url( home_url( '/services/' ) ); ?>"><?php esc_html_e( 'Services', 'wesponsive' ); ?> <?php echo wesponsive_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+		</p>
+	</div>
+</div>

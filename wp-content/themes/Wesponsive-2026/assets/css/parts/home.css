@@ -1,0 +1,189 @@
+/* =========================================================
+   Home — sections below the hero, and the figures (also About).
+   Surfaces: night services / paper work + numbers / cobalt
+   reasons / paper process + insights / closing CTA.
+   ========================================================= */
+
+/* ---------- Services: one chrome object that melts from window to phone to server ---------- */
+.ws-hs { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.ws-hs__stage { position: sticky; top: var(--ws-nav-h); height: calc(100vh - var(--ws-nav-h)); height: calc(100svh - var(--ws-nav-h)); }
+/* The object floats free: the panel's own edges never show. */
+.ws-hs__stage > canvas { -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+.ws-hs__body {
+  width: 100%; max-width: calc(var(--container) / 2 + var(--gutter));
+  padding: var(--section-y) var(--gutter) 0;
+}
+.ws-hs__intro .ws-lead { margin: var(--space-6) 0; max-width: 27rem; }
+.ws-hs .ws-link { min-height: 44px; }
+.ws-hs__steps { list-style: none; margin: 0; padding: 0; }
+.ws-hs__step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.ws-hs__num { color: var(--on-night-2); font-weight: 500; }
+.ws-hs__title {
+  margin-top: var(--space-3); font-size: clamp(3rem, 1rem + 6vw, 7rem);
+  line-height: .96; letter-spacing: -0.05em; transition: color 500ms var(--ease);
+}
+.ws-hs__text { margin-top: var(--space-8); font-size: var(--text-h3); line-height: 1.35; letter-spacing: -0.015em; max-width: 27rem; text-wrap: balance; transition: color 500ms var(--ease); }
+.ws-hs__points { list-style: none; margin: var(--space-8) 0; padding: 0; width: 100%; max-width: 27rem; }
+.ws-hs__points li { padding: var(--space-3) 0; border-top: 1px solid rgba(255,255,255,.18); color: var(--on-night-2); }
+.ws-hs__points li:last-child { border-bottom: 1px solid rgba(255,255,255,.18); }
+/* The service on stage is white, the others step back. */
+.ws-js .ws-hs__step:not(.is-active) .ws-hs__title { color: #717d97; }
+.ws-js .ws-hs__step:not(.is-active) .ws-hs__text { color: var(--on-night-2); }
+/* Without JS or WebGL there is no object: the text takes the page. */
+html:is(:not(.ws-js), .ws-nogl) .ws-hs { display: block; }
+html:is(:not(.ws-js), .ws-nogl) .ws-hs__stage { display: none; }
+html:is(:not(.ws-js), .ws-nogl) .ws-hs__body { max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; }
+html:is(:not(.ws-js), .ws-nogl) .ws-hs__step { min-height: 0; padding: var(--space-16) 0; }
+
+/* ---------- Figures ---------- */
+.ws-nums { padding: var(--space-16) 0 var(--section-y); background: var(--paper); }
+.ws-nums__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--space-6); margin-block: 0; }
+.ws-nums__grid > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.ws-nums dd { margin: 0; }
+.ws-nums dt { font-weight: 500; }
+.ws-nums .ws-cut > span { font-weight: 500; letter-spacing: -0.06em; line-height: .8; text-indent: -.03em; white-space: nowrap; font-size: min(11.5vw, 10.5rem); }
+.ws-nums__grid > div:not(:first-child) { border-top: 1px solid var(--line); padding-top: var(--space-8); }
+.ws-nums__grid > div:not(:first-child) dt { margin-top: var(--space-4); }
+.ws-nums__grid > div:first-child { grid-column: 1 / -1; position: relative; }
+.ws-nums__grid > div:nth-child(3) { grid-column: span 2; }
+.ws-nums__grid > div:first-child .ws-cut > span { font-size: min(47.6vw, 42.75rem); text-indent: -.028em; }
+.ws-nums__grid > div:first-child dt { position: absolute; top: 0; right: 0; width: calc((100% - 3 * var(--space-6)) / 4); font-size: var(--text-h3); line-height: 1.2; letter-spacing: -0.02em; }
+
+/* The digits wipe in. The <dd> is what gets observed: a fully clipped element may never report itself visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-js [data-reveal="cut"] > .ws-cut { transition: clip-path 700ms var(--ease-wipe); clip-path: inset(1px); }
+  .ws-js [data-reveal="cut"].is-wait > .ws-cut { transition: none; clip-path: inset(0 100% 0 0); }
+  @media (hover: none) { .ws-js [data-reveal="cut"].is-wait > .ws-cut { clip-path: inset(1px); } } /* touch: always drawn, only the metal moves */
+  /* The metal drifts behind the digits as the page moves. */
+  @supports (animation-timeline: view()) {
+    .ws-nums .ws-cut { view-timeline: --cut; }
+    .ws-nums .ws-cut > canvas { top: -10%; height: 120%; animation: ws-drift linear both; animation-timeline: --cut; }
+  }
+}
+@keyframes ws-drift { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+@media print { [data-reveal="cut"] > .ws-cut { clip-path: none !important; } }
+
+/* ---------- Why clients stay ---------- */
+.ws-why { background: var(--brand); color: var(--on-brand); padding: var(--section-y) 0; }
+.ws-why h2, .ws-why h3 { color: inherit; }
+.ws-why__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+.ws-why__list { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; }
+.ws-why__list li {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-6); align-items: end; align-items: last baseline;
+  padding: clamp(20px, 2.2vw, 32px) 0; border-top: 1px solid rgba(255,255,255,.4);
+}
+.ws-why__list li:last-child { border-bottom: 1px solid rgba(255,255,255,.4); }
+.ws-why__list h3 { grid-column: span 2; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; }
+.ws-why__list p { line-height: 1.45; }
+/* The rule draws, the words come up from under it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-js .ws-why__list li { position: relative; border-top-color: transparent; transition: none; }
+  .ws-why__list li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: rgba(255,255,255,.4); transform-origin: 0 0; transition: transform 700ms var(--ease-wipe); }
+  .ws-why__list :is(h3, p) { transition: transform 640ms var(--ease), opacity 640ms var(--ease); }
+  .ws-why__list h3 { clip-path: inset(-10% 0 -12% 0); transition: transform 640ms var(--ease), clip-path 640ms var(--ease); }
+  .ws-js .ws-why__list li.is-wait { opacity: 1; transform: none; }
+  .ws-why__list li.is-wait::before { transform: scaleX(0); }
+  @media (hover: hover) { /* touch: only the rule draws, a flick would outrun the words */
+    .ws-why__list li.is-wait h3 { transform: translateY(40%); clip-path: inset(-10% 0 100% 0); }
+    .ws-why__list li.is-wait p { opacity: 0; }
+  }
+}
+
+/* ---------- Process: one line that climbs through four stages ---------- */
+.ws-climb { --climb: 150px; padding: var(--section-y) 0 var(--space-12); }
+.ws-climb__grid { --q: clamp(0, (var(--p, 1) - .12) / .55, 1); position: relative; }
+.ws-climb__head { position: absolute; max-width: 40rem; }
+.ws-climb__head .ws-h1 { max-width: 12ch; }
+.ws-climb__head .ws-lead { margin-top: var(--space-6); max-width: 24rem; }
+.ws-climb__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--space-6); }
+.ws-climb__steps li {
+  /* --s: how much of this stage's stretch of line is drawn. */
+  --s: clamp(0, var(--q) * 4 - var(--i, 0), 1);
+  position: relative; margin-top: calc((3 - var(--i, 0)) * var(--climb)); padding: var(--space-6) var(--space-3) 0 0;
+}
+.ws-climb__steps li::before, .ws-climb__steps li::after { content: ""; position: absolute; background: var(--brand); }
+.ws-climb__steps li::before { left: 0; right: 0; top: 0; height: 4px; transform-origin: 0 0; transform: scaleX(clamp(0, var(--s) * 1.5, 1)); }
+.ws-climb__steps li:not(:first-child)::before { left: calc(-1 * var(--space-6)); }
+.ws-climb__steps li:not(:last-child)::after { right: -4px; bottom: calc(100% - 4px); width: 4px; height: calc(var(--climb)); transform-origin: 0 100%; transform: scaleY(clamp(0, var(--s) * 3 - 2, 1)); }
+.ws-climb__steps li:nth-child(2) { --i: 1; }
+.ws-climb__steps li:nth-child(3) { --i: 2; }
+.ws-climb__steps li:nth-child(4) { --i: 3; }
+@media (prefers-reduced-motion: reduce) { .ws-climb__grid { --q: 1; } }
+.ws-climb__num { display: block; color: color-mix(in srgb, var(--ink) calc(var(--s) * 100%), #c3c9d4); font-size: clamp(5rem, 9vw, 8.5rem); line-height: .9; letter-spacing: -0.05em; font-weight: 500; }
+.ws-climb__steps h3 { margin-top: var(--space-6); }
+.ws-climb__steps p { margin-top: var(--space-2); color: var(--ink-2); }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) {
+  /* The object keeps its place under the nav; the text scrolls beneath it.
+     The space above each text puts it in the free part of the screen when its shape is on stage. */
+  .ws-hs { display: block; }
+  .ws-hs__stage { top: calc(var(--ws-nav-h) + env(safe-area-inset-top, 0px)); height: 36vh; height: 36svh; z-index: 1; }
+  .ws-hs__stage > canvas { -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+  .ws-hs__body { max-width: none; padding-top: var(--space-6); }
+  .ws-hs__step { min-height: 0; padding-top: max(170px, 418px - 28vh); }
+  .ws-hs__step:first-child { padding-top: var(--space-24); }
+  .ws-hs__title { font-size: clamp(3rem, 12.5vw, 6rem); }
+  .ws-hs__text { margin-top: var(--space-4); font-size: var(--text-lead); }
+  .ws-hs__points { margin: var(--space-6) 0; max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+  .ws-hs__points li, .ws-hs__points li:last-child { padding: 0; border: 0; }
+  .ws-hs__step:last-child { padding-bottom: var(--space-12); }
+}
+/* With motion it is one screen that stays while three services pass: the object melts in the upper part and,
+   on the same scroll, the name below it rolls over to the next. --d (motion.js): how far a service is from its turn. */
+@media (max-width: 1000px) and (min-height: 501px) and (prefers-reduced-motion: no-preference), (max-width: 1000px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .ws-js:not(.ws-nogl) {
+    .ws-hs { --text: 400px; --stage: max(120px, min(36svh, 100svh - var(--ws-nav-h) - 360px)); display: flex; flex-direction: column; align-items: stretch; }
+    .ws-hs::after { content: ""; height: 110svh; } /* RUN in motion.js */
+    .ws-hs__body { display: contents; }
+    .ws-hs__intro { order: -1; padding: var(--section-y) var(--gutter) var(--space-6); }
+    .ws-hs__stage { flex: none; height: var(--stage); margin-bottom: var(--text); } /* the margin lets it leave together with the text */
+    .ws-hs__steps { position: sticky; top: calc(var(--ws-nav-h) + env(safe-area-inset-top, 0px) + var(--stage)); display: grid; flex: none; height: var(--text); margin-top: calc(-1 * var(--text)); padding: var(--space-4) var(--gutter) var(--space-12); }
+    .ws-hs__step { --o: clamp(0, 1 - 2 * max(var(--d, 0), -1 * var(--d, 0)), 1); grid-area: 1 / 1; min-height: 0; padding: 0; justify-content: flex-start; }
+    .ws-hs__step:not(:first-child) { --d: -1; }
+    .ws-hs__step:not(.is-active) { pointer-events: none; }
+    .ws-hs__step > * { opacity: var(--o); }
+    .ws-hs__step > .ws-hs__title {
+      opacity: 1; color: inherit; font-size: min(11.2vw, 6rem); line-height: 1.12; white-space: nowrap; transition: none;
+      transform: translateY(calc(var(--d, 0) * -100%));
+      clip-path: inset(calc(max(0, var(--d, 0)) * 100%) 0 calc(max(0, -1 * var(--d, 0)) * 100%) 0);
+    }
+  }
+}
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  .ws-hs__step { padding-block: var(--space-8); }
+}
+@media (max-width: 1000px) {
+  .ws-why__grid { display: block; }
+  .ws-why__list { margin-top: var(--space-8); }
+
+  .ws-climb__head { position: static; }
+  .ws-climb__steps { display: block; position: relative; margin-top: var(--space-12); }
+  .ws-climb__steps li { margin: 0; padding: 0 0 var(--space-12) var(--space-8); display: grid; grid-template-columns: 5.5rem 1fr; column-gap: var(--space-4); }
+  .ws-climb__steps li:last-child { padding-bottom: 0; }
+  .ws-climb__steps li::before, .ws-climb__steps li:not(:first-child)::before { left: 0; right: auto; width: 4px; height: 100%; transform: scaleY(var(--s)); }
+  .ws-climb__steps li:not(:last-child)::after { content: none; }
+  .ws-climb__num { grid-row: 1 / span 2; font-size: 6.5rem; line-height: .8; }
+  .ws-climb__steps h3 { margin-top: 0; }
+}
+@media (max-width: 720px) {
+  .ws-hs__step:first-child { padding-top: var(--space-16); }
+  .ws-nums { padding-top: var(--space-12); }
+  .ws-climb__steps li { padding-bottom: var(--space-8); }
+  .ws-nums__grid { grid-template-columns: 1fr 1fr; }
+  .ws-nums .ws-cut > span { font-size: 21vw; }
+  .ws-nums__grid > div:first-child .ws-cut > span { font-size: 45vw; }
+  .ws-nums__grid > div:nth-child(3) { grid-column: 1 / -1; order: 1; }
+  .ws-nums__grid > div:nth-child(3) .ws-cut > span { font-size: 32vw; }
+  .ws-nums__grid > div:first-child dt { position: static; width: auto; margin-top: var(--space-4); }
+  .ws-why__list li { display: block; }
+  .ws-why__list h3 { font-size: 12vw; }
+  .ws-why__list p { margin-top: var(--space-3); }
+}
+
+/* ---------- Our plugin ---------- */
+.ws-plug { padding: var(--space-16) 0; border-top: 1px solid var(--line); }
+.ws-plug__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
+.ws-plug__grid > div { grid-column: 2 / -1; }
+.ws-plug .ws-link { margin-top: var(--space-6); }
+@media (max-width: 860px) { .ws-plug__grid { display: block; } .ws-plug .ws-lead { margin-top: var(--space-4); } }

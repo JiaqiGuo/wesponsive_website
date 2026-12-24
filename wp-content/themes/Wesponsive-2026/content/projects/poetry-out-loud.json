@@ -1,0 +1,145 @@
+{
+  "slug": "poetry-out-loud",
+  "title": "Poetry Out Loud",
+  "url": "https://poetryoutloud.org/",
+  "app_store": "",
+  "client": "Poetry Out Loud",
+  "year": "",
+  "services": [
+    "web-development"
+  ],
+  "kind": "Poem library and program website",
+  "excerpt": "The website of a national recitation contest, with 638 poems that students can search by word, length, era and theme.",
+  "color": "#704189",
+  "platform": [
+    "WordPress",
+    "Elementor",
+    "Custom theme"
+  ],
+  "credits": [],
+  "body": [
+    {
+      "type": "p",
+      "text": "Before a student steps up to the microphone, they have to choose a poem. Poetry Out Loud is a recitation contest for American high schools, a program of the National Endowment for the Arts administered by Mid Atlantic Arts. We built the WordPress site where contestants go looking."
+    },
+    {
+      "type": "image",
+      "file": "01-search.jpg",
+      "alt": "Poetry Out Loud poem search, with a keyword field, a random poem button and category buttons showing 638, 431 and 357 poems",
+      "caption": "The poem search. The menu stays on the left while the page scrolls."
+    },
+    {
+      "type": "h",
+      "text": "Filters that know the rules"
+    },
+    {
+      "type": "p",
+      "text": "At the state and national finals, a student has to have three poems ready. The set needs a short one, 25 lines at most, and one published before 1930. A single poem can count as both. Both rules are buttons in the search. They combine with 30 theme tags, so a student who likes sports and wants something short gets eight poems to read."
+    },
+    {
+      "type": "p",
+      "text": "The list updates without reloading the page, and the choices are written into the address. A teacher can copy the link and send a class exactly those eight."
+    },
+    {
+      "type": "image",
+      "file": "02-filters.jpg",
+      "alt": "Filtered poem results reading 8 poems, category 25 lines or fewer, tag Sports, below an A to Z letter filter",
+      "caption": "Short poems about sports: eight results."
+    },
+    {
+      "type": "h",
+      "text": "For students who do not know yet"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ten collections group the poems by subject, with a count on each.",
+        "An A to Z index covers titles and poets.",
+        "A random button suggests one poem from the library."
+      ]
+    },
+    {
+      "type": "image",
+      "file": "03-collections.jpg",
+      "alt": "Collections page with a grid of photo cards, including Across Time and Place, Go for the Gold and Poetry in Translation",
+      "caption": "Collections, each with its number of poems."
+    },
+    {
+      "type": "h",
+      "text": "Hearing it, then running it"
+    },
+    {
+      "type": "p",
+      "text": "Recordings sit in a plain list with a player beside each title, among them Rita Dove reading Paul Laurence Dunbar. Teachers and organizers have their own section for lesson plans, judging and running a contest. Guidance pages carry a print button."
+    },
+    {
+      "type": "pair",
+      "files": [
+        {
+          "file": "04-phone-nav.jpg",
+          "alt": "Poetry Out Loud navigation open on a phone, with sections for finding poems, competing, teachers and organizers, and about",
+          "caption": "The same menu, as a drawer on a phone."
+        },
+        {
+          "file": "05-phone-listen.jpg",
+          "alt": "Listen to Poems page on a phone, with audio players for an introduction and poems by Robert Frost and Paul Laurence Dunbar",
+          "caption": "Recordings on a phone."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Program of the National Endowment for the Arts, administered by Mid Atlantic Arts; high school recitation contest",
+      "source": "https://poetryoutloud.org/"
+    },
+    {
+      "claim": "Theme named Wesponsive, author Jiaqi Guo, wesponsive.com",
+      "source": "https://poetryoutloud.org/wp-content/themes/Wesponsive/style.css"
+    },
+    {
+      "claim": "WordPress and Elementor",
+      "source": "Generator meta tags on https://poetryoutloud.org/"
+    },
+    {
+      "claim": "638 poems, 431 of 25 lines or fewer, 357 pre-1930, 30 tags",
+      "source": "https://poetryoutloud.org/search/?type=poems"
+    },
+    {
+      "claim": "Finals rule: three poems, one of 25 lines or fewer, one published before 1930",
+      "source": "https://poetryoutloud.org/rules-eligibility/"
+    },
+    {
+      "claim": "Eight poems for Sports and 25 lines or fewer; the link restores the filters",
+      "source": "https://poetryoutloud.org/search/?type=poems&category=25linesorless&tag=sports"
+    },
+    {
+      "claim": "Results load by AJAX and update the URL with history.pushState",
+      "source": "https://poetryoutloud.org/wp-content/themes/Wesponsive/dist/js/main.js"
+    },
+    {
+      "claim": "Ten collections with counts",
+      "source": "https://poetryoutloud.org/collections/"
+    },
+    {
+      "claim": "A to Z filter for poems and poets",
+      "source": "https://poetryoutloud.org/search/?type=poets"
+    },
+    {
+      "claim": "Random poem button shows one poem, with a link to its page",
+      "source": "https://poetryoutloud.org/search/?type=poems"
+    },
+    {
+      "claim": "Recordings, including Rita Dove reading “We Wear the Mask”",
+      "source": "https://poetryoutloud.org/competing/listen-to-poems/"
+    },
+    {
+      "claim": "Teachers and organizers section",
+      "source": "https://poetryoutloud.org/teachers-and-organizers/teachers-organizers/"
+    },
+    {
+      "claim": "Print button on guidance pages",
+      "source": "https://poetryoutloud.org/teachers-and-organizers/organize-a-competition/"
+    }
+  ]
+}

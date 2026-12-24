@@ -1,55 +1,53 @@
 <?php
 /**
  * Template Name: Contact Page
- * Contact — PageHeader + Info block
+ * Contact — the direct details as enormous type on cobalt, then the quote request form.
  *
  * @package Wesponsive
  */
 
 get_header();
+
+get_template_part( 'template-parts/pagehead', null, array(
+	'title'  => __( 'Let’s start a conversation.', 'wesponsive' ),
+	'lead'   => __( 'Tell us about your project, or reach us directly.', 'wesponsive' ),
+	'crumbs' => array( array( __( 'Contact', 'wesponsive' ), '' ) ),
+	'chrome' => 'sphere',
+	'seed'   => 2,
+) );
 ?>
 
-<section class="ws-pagehead">
-	<div class="ws-pagehead__bg" aria-hidden="true"></div>
-	<div class="ws-pagehead__inner">
-		<span class="ws-pill"><?php esc_html_e( 'Contact Us', 'wesponsive' ); ?></span>
-		<h1><?php esc_html_e( "Let's Start a Conversation", 'wesponsive' ); ?></h1>
-		<p><?php esc_html_e( "Have a project in mind? We'd love to hear about it. Get in touch and let's create something amazing together.", 'wesponsive' ); ?></p>
-	</div>
-</section>
-
-<section class="ws-contact">
-	<div class="ws-contact__inner ws-contact__inner--single">
-		<div class="ws-contact__info ws-reveal">
-			<span class="ws-eyebrow ws-eyebrow--blue"><?php esc_html_e( 'Get In Touch', 'wesponsive' ); ?></span>
-			<h2><?php esc_html_e( "We're here to help.", 'wesponsive' ); ?></h2>
-			<p><?php esc_html_e( 'Answer any question, scope any project, or just say hi — we look forward to hearing from you.', 'wesponsive' ); ?></p>
-
-			<div class="ws-contact__details">
-				<div class="ws-contact__row">
-					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'phone', 18 ); ?></div>
-					<div>
-						<span class="ws-label"><?php esc_html_e( 'Phone', 'wesponsive' ); ?></span>
-						<a href="tel:4168288060">(416) 828-8060</a>
-					</div>
-				</div>
-				<div class="ws-contact__row">
-					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'mail', 18 ); ?></div>
-					<div>
-						<span class="ws-label"><?php esc_html_e( 'Email', 'wesponsive' ); ?></span>
-						<a href="mailto:info@wesponsive.com">info@wesponsive.com</a>
-					</div>
-				</div>
-				<div class="ws-contact__row">
-					<div class="ws-contact__ico"><?php echo wesponsive_icon( 'pin', 18 ); ?></div>
-					<div>
-						<span class="ws-label"><?php esc_html_e( 'Location', 'wesponsive' ); ?></span>
-						<span><?php esc_html_e( 'Toronto, ON, Canada', 'wesponsive' ); ?></span>
-					</div>
-				</div>
+<section class="ws-direct" aria-labelledby="ws-direct-title">
+	<div class="ws-wrap">
+		<h2 class="screen-reader-text" id="ws-direct-title"><?php esc_html_e( 'Reach us directly', 'wesponsive' ); ?></h2>
+		<dl class="ws-direct__list">
+			<div class="ws-direct__mail" data-reveal="lines">
+				<dt class="screen-reader-text"><?php esc_html_e( 'Email', 'wesponsive' ); ?></dt>
+				<dd>
+					<a href="mailto:info@wesponsive.com">info@wesponsive.com</a>
+				</dd>
 			</div>
-		</div>
+			<div class="ws-direct__item">
+				<dt class="screen-reader-text"><?php esc_html_e( 'Phone', 'wesponsive' ); ?></dt>
+				<dd><a href="tel:+14168288060">(416) 828-8060</a></dd>
+			</div>
+			<div class="ws-direct__item">
+				<dt class="screen-reader-text"><?php esc_html_e( 'Location', 'wesponsive' ); ?></dt>
+				<dd><?php esc_html_e( 'Toronto, ON, Canada', 'wesponsive' ); ?></dd>
+			</div>
+		</dl>
 	</div>
 </section>
 
-<?php get_footer();
+<section class="ws-section ws-request" id="quote" aria-labelledby="ws-quote-title">
+	<div class="ws-wrap">
+		<div class="ws-request__head">
+			<h2 class="ws-h1" id="ws-quote-title" data-reveal="lines"><?php esc_html_e( 'Request a quote', 'wesponsive' ); ?></h2>
+			<p class="ws-meta"><?php esc_html_e( 'Fields marked * are required.', 'wesponsive' ); ?></p>
+		</div>
+		<?php get_template_part( 'template-parts/contact-form' ); ?>
+	</div>
+</section>
+
+<?php
+get_footer();

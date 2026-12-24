@@ -1,46 +1,48 @@
 <?php
 /**
- * The template for displaying 404 pages (not found)
- *
- * @link https://codex.wordpress.org/Creating_an_Error_404_Page
+ * 404 — 4, a chrome ring, 4: say what happened, offer a search and the main ways back in.
  *
  * @package Wesponsive
  */
 
 get_header();
+
+$routes = array(
+	array( home_url( '/services/' ),   __( 'Services', 'wesponsive' ) ),
+	array( wesponsive_work_url(),      __( 'Work', 'wesponsive' ) ),
+	array( wesponsive_insights_url(),  __( 'Insights', 'wesponsive' ) ),
+	array( home_url( '/contact/' ),    __( 'Contact', 'wesponsive' ) ),
+);
 ?>
 
-    <section class="error-404-section">
-        <div class="container">
-            <div class="error-404-content">
-                <span class="error-code">404</span>
-                <h1 class="error-title">Page Not Found</h1>
-                <p class="error-description">
-                    Oops! The page you're looking for doesn't exist or has been moved.
-                    Let's get you back on track.
-                </p>
-                <div class="error-actions">
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-primary btn-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                        </svg>
-                        Back to Home
-                    </a>
-                    <a href="<?php echo esc_url(home_url('/contact')); ?>" class="btn btn-outline btn-lg">Contact Us</a>
-                </div>
-
-                <div class="error-links">
-                    <p>Or try one of these pages:</p>
-                    <ul>
-                        <li><a href="<?php echo esc_url(home_url('/about')); ?>">About Us</a></li>
-                        <li><a href="<?php echo esc_url(home_url('/#services')); ?>">Our Services</a></li>
-                        <li><a href="<?php echo esc_url(home_url('/contact')); ?>">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="ws-nf ws-night" aria-labelledby="notfound-title">
+	<div class="ws-wrap">
+		<div class="ws-nf__code" aria-hidden="true">
+			<span>4</span>
+			<div class="ws-media ws-media--night"><canvas data-chrome="ring" data-tone="night"></canvas></div>
+			<span>4</span>
+		</div>
+		<div class="ws-nf__say">
+			<h1 id="notfound-title" class="ws-h2"><?php esc_html_e( 'This page could not be found.', 'wesponsive' ); ?></h1>
+			<div>
+				<p class="ws-lead"><?php esc_html_e( 'It may have moved, or the address may be mistyped.', 'wesponsive' ); ?></p>
+				<?php get_search_form(); ?>
+			</div>
+		</div>
+		<nav class="ws-nf__routes" aria-label="<?php esc_attr_e( 'Main sections', 'wesponsive' ); ?>">
+			<ul>
+				<?php foreach ( $routes as $route ) : ?>
+					<li>
+						<a href="<?php echo esc_url( $route[0] ); ?>">
+							<span><?php echo esc_html( $route[1] ); ?></span>
+							<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 42 42 6M12 6h30v30"/></svg>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</nav>
+	</div>
+</section>
 
 <?php
 get_footer();
-?>

@@ -1,0 +1,59 @@
+/* =========================================================
+   Home hero — headline on top; below it services and the call
+   to action (3 columns) beside one website we built (9).
+   ========================================================= */
+
+.ws-hero { background: var(--paper); padding: clamp(28px, 4.4svh, 48px) 0 var(--space-12); }
+.ws-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--space-6); }
+
+.ws-hero__title { grid-column: 1 / span 9; font-size: clamp(3rem, 8.4vw, 7.75rem); line-height: .98; letter-spacing: -0.045em; font-weight: 500; color: var(--ink); max-width: 6.6em; margin-left: -.03em; }
+.ws-hero__lead { grid-column: 10 / -1; align-self: end; margin-bottom: .5em; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: balance; }
+
+.ws-hero__services { grid-column: 1 / span 3; grid-row: 2; align-self: start; margin: var(--space-8) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ws-hero__services li { border-bottom: 1px solid var(--line); }
+.ws-hero__services a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; color: var(--ink); font-weight: 500; transition: color var(--dur); }
+.ws-hero__services svg { transition: transform var(--dur); }
+.ws-hero__services a:hover { color: var(--brand); }
+.ws-hero__services a:hover svg { transform: translateX(4px); }
+
+.ws-hero__cta {
+  grid-column: 1 / span 3; grid-row: 3; position: relative; display: flex; align-items: flex-end; min-height: 150px; margin-top: var(--space-6); padding: 20px;
+  background: var(--brand); color: #fff; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500;
+  transition: background var(--dur), scale 160ms var(--ease);
+}
+.ws-hero__cta svg { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+.ws-hero__cta:hover { background: var(--brand-strong); color: #fff; }
+.ws-hero__cta:hover svg { transform: translate(5px, -5px); }
+
+/* The website: a desktop page running off the bottom edge, its phone version in front. */
+.ws-hero__show { grid-column: 4 / -1; grid-row: 2 / span 2; position: relative; overflow: hidden; aspect-ratio: 2.1; margin-top: var(--space-8); background: #4b2e1c; }
+.ws-hero__show img { position: absolute; display: block; max-width: none; height: auto; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.ws-hero__site { left: 6%; top: 12%; width: 80%; }
+.ws-hero__phone { right: 6%; top: 24%; width: 21%; border: 5px solid #17110d; border-radius: 26px; box-shadow: 0 24px 60px rgb(20 10 4 / .45); }
+.ws-hero__show:hover .ws-hero__site { transform: translateY(-8px); }
+.ws-hero__show:hover .ws-hero__phone { transform: translateY(-20px); }
+
+@media (max-width: 1000px) {
+  .ws-hero__title { grid-column: 1 / -1; }
+  .ws-hero__lead { grid-column: 1 / -1; margin: var(--space-4) 0 0; }
+  .ws-hero__show { grid-column: 1 / -1; grid-row: 3; margin-top: var(--space-6); }
+  .ws-hero__services { grid-column: 1 / span 6; grid-row: 4; margin-top: var(--space-6); }
+  .ws-hero__cta { grid-column: 7 / -1; grid-row: 4; min-height: 0; }
+}
+@media (max-width: 720px) {
+  .ws-hero { padding-top: var(--space-6); }
+  .ws-hero__title { font-size: min(15.5vw, 6rem); }
+  .ws-hero__lead { font-size: 1.125rem; }
+  .ws-hero__cta { grid-column: 1 / -1; grid-row: 3; align-items: center; min-height: 64px; padding: 0 20px; font-size: 1.25rem; }
+  .ws-hero__cta svg { top: 20px; width: 24px; height: 24px; }
+  .ws-hero__show { grid-row: 4; aspect-ratio: 5 / 4; }
+  .ws-hero__site { left: 6%; top: 10%; width: 128%; }
+  .ws-hero__phone { top: 30%; width: 34%; border-width: 4px; border-radius: 20px; }
+  .ws-hero__services { grid-column: 1 / -1; grid-row: 5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ws-hero__site  { animation: ws-hero-up 700ms cubic-bezier(.2,.7,.2,1) backwards; }
+  .ws-hero__phone { animation: ws-hero-up 700ms cubic-bezier(.2,.7,.2,1) backwards 120ms; }
+}
+@keyframes ws-hero-up { from { transform: translateY(64px); } }
